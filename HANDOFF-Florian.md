@@ -9,15 +9,15 @@ hier kurz alles, damit wir ab jetzt zu zweit am Klickdummy fürs profino-Redesig
 Ein klickbarer Dummy (kein echtes Produkt): Startseite, Registrierung und das eingeloggte Portal mit Profil, Kalender, Messehalle, Live, Kongressen, Mediathek, Nachrichten. Er dient dazu, Abläufe und Inhalte mit Stakeholdern abzustimmen. Was noch nicht gebaut werden soll, aber gezeigt wird, ist mit einem **„Vision“-Tag** markiert.
 
 - Live: https://profino-redesign.netlify.app
-- Repo: https://github.com/Niclas-27/new-profino
+- Repo: https://github.com/Alsterspree-Gestaltung/new-profino
 
 ## Einrichten (einmalig)
 
-1. Ich lade dich als Collaborator ins GitHub-Repo ein, bitte annehmen.
+1. Das Repo gehört der GitHub-Organisation Alsterspree-Gestaltung. Du brauchst dort Zugriff (Einladung in die Organisation oder als Collaborator), bitte annehmen.
 2. Repo klonen und in Claude Code (Desktop-App oder CLI) öffnen:
 
    ```bash
-   git clone https://github.com/Niclas-27/new-profino.git
+   git clone https://github.com/Alsterspree-Gestaltung/new-profino.git
    ```
 
 3. Lokal ansehen: im Ordner `python3 -m http.server 8000` starten, dann http://localhost:8000 öffnen. Oder Claude bitten, die Seite im Browser-Pane zu öffnen.

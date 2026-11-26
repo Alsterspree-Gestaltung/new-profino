@@ -3,7 +3,7 @@
 Statischer Klickdummy für das profino-Redesign. Kein Build, keine Abhängigkeiten, kein Backend: drei HTML-Seiten mit eingebettetem CSS und JS. Alles, was „gespeichert“ wird, landet im `localStorage` des Browsers.
 
 - Live: https://profino-redesign.netlify.app (Netlify baut automatisch bei jedem Push auf `main`)
-- Repo: https://github.com/Niclas-27/new-profino (öffentlich, also nichts Vertrauliches committen)
+- Repo: https://github.com/Alsterspree-Gestaltung/new-profino (öffentlich, also nichts Vertrauliches committen)
 - Zwei Leute arbeiten parallel daran (Niclas und Florian), jeweils mit Claude Code. Siehe „Zusammenarbeit“ unten.
 
 ## Dateien
