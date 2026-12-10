@@ -326,7 +326,7 @@ main{min-height:0;overflow-x:clip}
 @media (max-width:899px){.areas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px}.areas::-webkit-scrollbar{display:none}.area{flex:none;width:220px;scroll-snap-align:start}}
 
 .rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:44px 150px 1fr auto auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:background .25s}
+.row{display:grid;grid-template-columns:44px 150px 1fr auto auto auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:background .25s}
 .row:hover{background:linear-gradient(90deg,transparent,var(--tint) 12%,var(--tint) 88%,transparent)}
 .row .when b{display:block;font-weight:400;font-size:var(--t-small)}
 .row .when span{font-size:var(--t-caption);color:var(--ink-2)}
@@ -334,10 +334,16 @@ main{min-height:0;overflow-x:clip}
 .row .prov{font-size:var(--t-caption);color:var(--ink-2);margin-top:4px}
 .bzpill{font-size:var(--t-caption);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
 /* 10.12. (Sarah): Termine ohne Bildungszeit klar, aber zurückhaltend kennzeichnen */
+.icsbtn{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border-radius:999px;border:1px solid var(--line);color:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+.icsbtn svg{width:18px;height:18px}
+.icsbtn:hover,.icsbtn:focus-visible{border-color:var(--action);color:var(--action);outline:none}
+.icsbtn.onlight{width:44px;height:44px;border:0;background:var(--muted);color:var(--ink)}
+.icsbtn.onlight:hover,.icsbtn.onlight:focus-visible{background:var(--action);color:#fff}
+.nacts{display:flex;align-items:center;gap:8px;align-self:flex-start}
 .bzpill.nobz{border-style:dashed;color:var(--ink-3,var(--muted,inherit))}
 .row .go{color:var(--action);display:flex;gap:4px;align-items:center;font-size:var(--t-small);white-space:nowrap}
 .row .go svg{width:16px;height:16px}
-@media (max-width:899px){.row{grid-template-columns:44px 1fr 20px;gap:14px;padding:18px 0}.row .when{grid-column:2;grid-row:1}.row .main{grid-column:2;grid-row:2}.row .ik{grid-row:1/3;align-self:center}.row .bzpill{display:none}.row .go{grid-column:3;grid-row:1/3}.row .go span{display:none}.row .when b,.row .when span{display:inline;margin-right:6px}}
+@media (max-width:899px){.row{grid-template-columns:44px 1fr 36px 20px;gap:14px;padding:18px 0}.row .when{grid-column:2;grid-row:1}.row .main{grid-column:2;grid-row:2}.row .ik{grid-row:1/3;align-self:center}.row .bzpill{display:none}.row .icsbtn{grid-column:3;grid-row:1/3;align-self:center}.row .go{grid-column:4;grid-row:1/3}.row .go span{display:none}.row .when b,.row .when span{display:inline;margin-right:6px}}
 
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .rec{background:var(--tint);border-radius:var(--r-media);padding:12px 12px 24px;display:flex;flex-direction:column;gap:18px}
@@ -1520,7 +1526,7 @@ const VISION_TIP='Vision. Wird in der nächsten Ausbaustufe implementiert.';
 const visionBadge=(label='Vision')=>`<span class="vtag" tabindex="0" title="${VISION_TIP}">${ICON.vision}<span>${label}</span></span>`;
 const sender=`<div class="sender">CANDRIAM<small>NEW YORK LIFE INVESTMENTS</small></div>`;
 const head=(t,link,href)=>`<div class="head rv"><h2 class="h-section">${t}</h2>${link?`<a class="link" href="${href}">${link}${ICON.chev}</a>`:''}</div>`;
-const row=w=>`<a class="row${EVT[w.a]?' ev ev-'+EVT[w.a][1]:''}" href="#detail" data-w="${w.id}">${ik(w.a)}<div class="when"><b>${w.t}</b><span>${w.dur}</span></div><div class="main">${evTag(w)}<div class="ttl">${w.title}</div><div class="prov">${w.prov}<span class="mob-bz">, ${w.bz?'bildungsrelevant':'ohne Bildungszeit'}</span></div></div><span class="bzpill${w.bz?'':' nobz'}">${bzMark(w)}</span><span class="go"><span>Anmelden</span>${ICON.chev}</span></a>`;
+const row=w=>`<a class="row${EVT[w.a]?' ev ev-'+EVT[w.a][1]:''}" href="#detail" data-w="${w.id}">${ik(w.a)}<div class="when"><b>${w.t}</b><span>${w.dur}</span></div><div class="main">${evTag(w)}<div class="ttl">${w.title}</div><div class="prov">${w.prov}<span class="mob-bz">, ${w.bz?'bildungsrelevant':'ohne Bildungszeit'}</span></div></div><span class="bzpill${w.bz?'':' nobz'}">${bzMark(w)}</span>${icsBtn(w)}<span class="go"><span>Anmelden</span>${ICON.chev}</span></a>`;
 const RMARK='<g><path opacity=".4" d="M1.5000 1.3856L14.5000 8.8912A0.7000 0.7000 0 0 1 14.5000 10.1036L4.2700 16.0099A0.7000 0.7000 0 0 1 3.5700 16.0099L0.8000 14.4107A0.7000 0.7000 0 0 1 0.4500 13.8044L0.4500 1.9919A0.7000 0.7000 0 0 1 1.5000 1.3856Z" fill="currentColor"/><path d="M4.7200 16.7893L14.9500 10.8831A0.7000 0.7000 0 0 1 16.0000 11.4893L16.0000 23.3019A0.7000 0.7000 0 0 1 15.6500 23.9081L5.4200 29.8144A0.7000 0.7000 0 0 1 4.3700 29.2082L4.3700 17.3956A0.7000 0.7000 0 0 1 4.7200 16.7893Z" fill="currentColor"/></g><g><path opacity=".4" d="M32.1000 14.4107L29.3300 16.0099A0.7000 0.7000 0 0 1 28.6300 16.0099L18.4000 10.1036A0.7000 0.7000 0 0 1 18.4000 8.8912L31.4000 1.3856A0.7000 0.7000 0 0 1 32.4500 1.9919L32.4500 13.8044A0.7000 0.7000 0 0 1 32.1000 14.4107Z" fill="currentColor"/><path d="M27.4800 29.8144L17.2500 23.9081A0.7000 0.7000 0 0 1 16.9000 23.3019L16.9000 11.4893A0.7000 0.7000 0 0 1 17.9500 10.8831L28.1800 16.7893A0.7000 0.7000 0 0 1 28.5300 17.3956L28.5300 29.2082A0.7000 0.7000 0 0 1 27.4800 29.8144Z" fill="currentColor"/></g>';
 const ring=(p,size=112,stroke=6)=>{const r=(size-stroke)/2,c=2*Math.PI*r,k=size*.27/33,tx=size/2-16.45*k,ty=size/2-15.6*k;return `<svg class="ring"${p>=1?' data-done="1"':''} viewBox="0 0 ${size} ${size}" role="img" aria-label="${Math.round(Math.min(p,1)*100)} Prozent des Jahresziels${p>=1?', Ziel erreicht':''}"><circle class="bg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}"/><g class="rmark" transform="translate(${tx} ${ty}) scale(${k})">${RMARK}</g><circle class="fg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c*(1-Math.min(p,1))}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`};
 const SPK=[[MARKUS,'Markus Kurz'],['media/foto/av-1056320192.jpg','Sabine Wendt'],['media/foto/av-2249524280.jpg','Julia Albers'],['media/foto/av-709140025.jpg','Peter Lohmann']];
@@ -1540,6 +1546,13 @@ function homeTiles(){const wk=WEB.filter(w=>inCal(w.id)&&evDate(w)>=TODAY&&evDat
 const clk=()=>`<span class="wclock" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><line class="hh" x1="12" y1="12" x2="12" y2="8.6"/><line class="mh" x1="12" y1="12" x2="12" y2="6.6"/><circle class="ax" cx="12" cy="12" r="1"/></svg></span>`;
 /* 10.12. (Sarah, Call 08.12.): Bildungszeit ohne Dauer vorab, nur Kennzeichnung bildungsrelevant ja/nein. Grund: größter Support-Faktor. */
 const bzMark=w=>w&&w.bz?`${clk()}Bildungsrelevant`:'Ohne Bildungszeit';
+/* 10.12. (Sarah, Call 08.12.): iCal-Export direkt an Terminkarten (Dashboard, Wochenliste), nicht nur im Kalender */
+const ICS_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>';
+const icsBtn=(w,cls='')=>`<span class="icsbtn${cls?' '+cls:''}" role="button" tabindex="0" data-ics="${w.id}" aria-label="Termin in Ihren Kalender übernehmen (iCal)" title="In Kalender übernehmen (iCal)">${ICS_I}</span>`;
+function icsFile(w){const m=(w.d||'').match(/(\d{1,2})\.(\d{1,2})\./),t=(w.t||'').match(/(\d{1,2}):(\d{2})/);if(!m)return null;const p=n=>String(n).padStart(2,'0'),dm=parseInt(w.dur)||60;const st=new Date(2026,+m[2]-1,+m[1],t?+t[1]:10,t?+t[2]:0),en=new Date(st.getTime()+dm*60000);const f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;const esc=x=>String(x||'').replace(/[,;\\]/g,c=>'\\'+c);return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//profino//Klickdummy//DE','BEGIN:VEVENT',`UID:pf-${w.id}@profino`,`DTSTART;TZID=Europe/Berlin:${f(st)}`,`DTEND;TZID=Europe/Berlin:${f(en)}`,`SUMMARY:${esc(w.title)}`,`DESCRIPTION:${esc(w.prov)}${w.bz?'. Bildungsrelevant.':'. Ohne Bildungszeit.'}`,'LOCATION:profino','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function icsDownload(id){const w=WEB.find(x=>String(x.id)===String(id));const c=w&&icsFile(w);if(!c)return;const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(c);a.download=`profino-termin-${w.id}.ics`;document.body.appendChild(a);a.click();a.remove();if(typeof toast==='function')toast('Termin als iCal-Datei gespeichert')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ics]');if(!b)return;e.preventDefault();e.stopPropagation();icsDownload(b.dataset.ics)},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target.closest&&e.target.closest('[data-ics]');if(!b)return;e.preventDefault();e.stopPropagation();icsDownload(b.dataset.ics)},true);
 function tickClocks(){const d=new Date(),m=d.getMinutes()+d.getSeconds()/60,h=(d.getHours()%12)+m/60;document.querySelectorAll('.wclock').forEach(c=>{if(!c.dataset.on){c.dataset.on=1;requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('run')))}c.style.setProperty('--hr',h*30+'deg');c.style.setProperty('--mr',m*6+'deg')})}
 setInterval(tickClocks,20000);new MutationObserver(()=>{clearTimeout(window.__ck);window.__ck=setTimeout(tickClocks,30)}).observe(document.body,{childList:true,subtree:true});
 
@@ -1561,7 +1574,7 @@ V.home=()=>`
    <div class="txt"><div><span class="pill pill-glass"><span class="dot pulse"></span>Jetzt live</span><h3>Die Zukunft der Krebsmedizin: Wo Innovation auf Investmentchancen trifft</h3><div class="meta">Markus Kurz, Candriam<span class="bz-line">Ohne Bildungszeit</span></div></div><span class="btn btn-white" style="align-self:flex-start">Teilnehmen</span></div>
    <div class="vis">${sender}<div>${portrait('')}</div></div>
   </a>
-  ${WEB.slice(0,3).map(w=>`<a class="nextcard has-bgv" href="#detail" data-w="${w.id}">${bgv(w.a,'l')}<div class="ntop"><span class="pill pill-glass">${w.d}, ${w.t}</span><span class="pav">${ini(w.sp||w.prov.split(', ')[0])}</span></div><div class="nbody"><h3>${w.title}</h3><div class="small nmeta">${w.sp?w.sp+', ':''}${w.prov.split(', ')[0]}<span class="bz-line">${bzMark(w)}</span></div></div><span class="btn btn-white" style="align-self:flex-start">Anmelden</span></a>`).join('')}
+  ${WEB.slice(0,3).map(w=>`<a class="nextcard has-bgv" href="#detail" data-w="${w.id}">${bgv(w.a,'l')}<div class="ntop"><span class="pill pill-glass">${w.d}, ${w.t}</span><span class="pav">${ini(w.sp||w.prov.split(', ')[0])}</span></div><div class="nbody"><h3>${w.title}</h3><div class="small nmeta">${w.sp?w.sp+', ':''}${w.prov.split(', ')[0]}<span class="bz-line">${bzMark(w)}</span></div></div><span class="nacts"><span class="btn btn-white">Anmelden</span>${icsBtn(w,'onlight')}</span></a>`).join('')}
  </div>
  <div class="ctrl"><div class="dots" id="nextDots"><i class="on"></i><i></i><i></i><i></i></div><div class="arrows"><button class="arrow prev" data-rail="nextRail" data-dir="-1" aria-label="Zurück">${ICON.chev}</button><button class="arrow" data-rail="nextRail" data-dir="1" aria-label="Weiter">${ICON.chev}</button></div></div></div>
 </section>
@@ -1740,7 +1753,7 @@ ${isLive()?`<section class="wrap"><a class="livebig2 rv has-bgv" href="#webinar"
 <section class="wrap sec">
  <div class="filters rv"><div class="head" style="margin:0"><h2 class="h-section">Termine</h2><div class="tbar"><div class="tdd" id="tdd"><button class="chip tchip" aria-haspopup="listbox" aria-expanded="false"><span class="tl">Alle Themen</span><span class="fcaret">▾</span></button><div class="tmenu" role="listbox">${topicMenu()}</div></div><div class="seg" id="segWeek"><span class="thumb"></span><button class="on">Diese Woche</button><button>Nächste Woche</button><button>Alle</button></div></div></div></div>
  <div class="split"><div id="days">${days(WEB.filter(w=>evDate(w)<new Date(2026,9,26)))}</div>
- <aside class="side"><div class="sidebox rv"><span class="small muted">Ihre Bildungszeit 2026</span><div><span style="font-size:2rem;font-weight:200" class="tnum">6,5 h</span> <span class="small muted">von 15 h</span></div><div class="bar"><i data-w="43%" style="width:0"></i></div><p class="small muted">Mit allen Terminen dieser Woche kämen Sie auf 12,5 h.</p></div>
+ <aside class="side"><div class="sidebox rv"><span class="small muted">Ihre Bildungszeit 2026</span><div><span style="font-size:2rem;font-weight:200" class="tnum">6,5 h</span> <span class="small muted">von 15 h</span></div><div class="bar"><i data-w="43%" style="width:0"></i></div><p class="small muted">${WEB.filter(w=>w.bz&&evDate(w)<new Date(2026,9,26)).length} bildungsrelevante Termine diese Woche. Sie sind mit ${clk()} gekennzeichnet.</p><!-- 10.12. (Sarah): keine Hochrechnung aus Termindauern --></div>
  <div class="sidebox rv"><h3 class="h-title">Keinen Termin verpassen</h3><p class="small muted">Alle Webinare als Abo in Outlook oder Google, inklusive Änderungen.</p><button class="btn btn-primary btn-sm" data-calsub>Kalender abonnieren</button><a class="link small" href="#kalender">Mein Kalender öffnen${ICON.chev}</a></div></aside></div>
 </section>`;
 function days(list){const by={};list.forEach(w=>(by[w.day]=by[w.day]||[]).push(w));return Object.entries(by).map(([d,ws])=>`<div class="day rv"><h3>${d}</h3>${ws.map(row).join('')}</div>`).join('')||'<p class="muted">Keine Termine zu diesem Thema in dieser Woche.</p>'}
@@ -2971,10 +2984,10 @@ T.apply(T.mode());ui()})()</script>
  /* Terminzeilen: kompakt, sobald die Liste schmal ist (Sidebar-Layouts 900-1279) */
  .rows:has(>a.row),div:has(>a.row){container-type:inline-size}
  @container (max-width:759px){
-  .row{grid-template-columns:44px minmax(0,1fr) 20px;gap:14px;padding:18px 0}
+  .row{grid-template-columns:44px minmax(0,1fr) 36px 20px;gap:14px;padding:18px 0}
   .row .when{grid-column:2;grid-row:1}.row .main{grid-column:2;grid-row:2}
-  .row .ik{grid-row:1/3;align-self:center}.row .bzpill{display:none}
-  .row .go{grid-column:3;grid-row:1/3}.row .go span{display:none}
+  .row .ik{grid-row:1/3;align-self:center}.row .bzpill{display:none}.row .icsbtn{grid-column:3;grid-row:1/3;align-self:center}
+  .row .go{grid-column:4;grid-row:1/3}.row .go span{display:none}
   .row .when b,.row .when span{display:inline;margin-right:6px}
   .row .mob-bz{display:inline}
  }
