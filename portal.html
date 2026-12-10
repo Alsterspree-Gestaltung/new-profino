@@ -303,7 +303,7 @@ main{min-height:0;overflow-x:clip}
 .livecard .vis{display:flex;gap:20px;align-items:flex-start}
 .livecard .portrait{width:200px}
 @media (min-width:700px){.livecard .vis{flex-direction:column;align-items:center;justify-content:space-between}.livecard .vis .sender{order:2;min-height:48px;display:flex;flex-direction:column;justify-content:center;padding:8px 16px}}
-@media (max-width:699px){.livecard{grid-template-columns:1fr;padding:24px;min-height:auto}.livecard .vis{justify-content:flex-end;order:-1}.livecard .portrait{width:140px}.livecard .btn{width:100%}.livecard .pill{width:100%;justify-content:center;min-height:44px}}
+@media (max-width:699px){.livecard{grid-template-columns:1fr;padding:24px;min-height:auto}.livecard .vis{justify-content:flex-end;order:-1}/* 10.12. (Florian): Logo der Gesellschaft liegt mobil neben dem Porträt statt darüber */.livecard .vis{justify-content:space-between;gap:12px}.livecard .vis .sender{position:static;order:-1;flex:0 1 auto;min-width:0}.livecard .vis .portrait{flex:none}.livecard .portrait{width:140px}.livecard .btn{width:100%}.livecard .pill{width:100%;justify-content:center;min-height:44px}}
 .nextcard{width:min(400px,78vw);min-height:440px;border-radius:var(--r-media);padding:44px 40px;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden;color:#fff}
 .nextcard .ntop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .nextcard .nbody{margin-top:auto}
