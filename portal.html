@@ -1784,7 +1784,7 @@ V.live=()=>`
 <section class="wrap pagehead"><h1 class="display rv">Liveakademie</h1><p class="rv">Live-Webinare mit Versicherern und Fachleuten. Bei bildungsrelevanten Webinaren wird Ihre Teilnahme automatisch als Bildungszeit erfasst.</p><!-- 10.12. (Sarah): kein pauschales Bildungszeit-Versprechen --></section>
 ${isLive()?`<section class="wrap"><a class="livebig2 rv has-bgv" href="#webinar">${bgv('live')}
  <div class="lb-txt"><span class="pill pill-glass" style="align-self:flex-start"><span class="dot pulse"></span>Jetzt live, seit 12:00 Uhr</span><h2>Die Zukunft der Krebsmedizin: Wo Innovation auf Investmentchancen trifft</h2>
-  <div class="lb-prog"><div class="lb-bar"><i style="width:37%"></i></div><span class="small">Noch 38 Min</span></div>
+  <!-- 10.12. (Sarah): keine Restzeit und kein Fortschrittsbalken, Webinardauer hängt vom Referenten ab. Nur Startzeit im Badge -->
   <div class="lb-cta"><span class="btn btn-white">Jetzt teilnehmen</span></div></div>
  <div class="lb-spk">${portrait('128px')}<div class="lb-nm"><b>Markus Kurz</b><span class="small">Senior Sales Manager</span></div><div class="lb-by"><span class="caption">Präsentiert von</span>${sender}</div></div>
 </a></section>`:nextBig()}
