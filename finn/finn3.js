@@ -328,23 +328,23 @@ function start(){st.step=0;st.kind=null;st.text='';setState(0,'');var c=ctx();
  if(MODE==='reg'){view('<div class="f2-hi"><h2>Hallo, ich bin Finn.</h2><p>Fragen zur Registrierung? Ich helfe Ihnen weiter.</p></div>'+
   '<div class="f2-chat" id="finnChat"></div>'+askBox('Ihre Frage',['Welche Angaben?','Wozu die Registernummer?','Sind meine Daten sicher?'])+sugg(['Welche Angaben brauche ich?','Warum die Registernummer?','Was passiert mit meinen Daten?']),'lg');cycStart();return}
  if(MODE==='landing'){view('<div class="f2-hi"><h2>Hallo, ich bin Finn.</h2><p>Fragen zu profino? Ich zeige Ihnen, wo Sie was finden.</p></div>'+
-  '<div class="f2-chat" id="finnChat"></div>'+askBox('Ihre Frage an Finn',['Was kostet profino?','Wie sammle ich Bildungszeit?','Welche Versicherer?'])+sugg(['Was kostet profino?','Wie sammle ich Bildungszeit?','Welche Versicherer sind dabei?','Ich bin Aussteller']),'lg');cycStart();return}
+  '<div class="f2-chat" id="finnChat"></div>'+askBox('Ihre Frage an Finn',['Was kostet profino?','Wie sammle ich Bildungszeit?','Welche Versicherer?'])+sugg(['Was kostet profino?','Wie sammle ich Bildungszeit?','Welche Versicherer sind dabei?','Für Gesellschaften']),'lg');cycStart();return}
  if(c){view('<div class="f2-hi"><h2>Hallo '+USER+'.</h2><p>Was machen wir aus diesem '+c.k+'?</p><span class="f2-ctx">'+I.doc+'<span>'+esc(c.t)+'</span></span></div>'+
   '<button class="f2-prim" data-fk="Kundenanschreiben"><span class="t"><span class="e">Empfohlen</span><b>Kundenanschreiben erstellen</b><small>Eine persönliche E-Mail zu diesem Thema, in vier Schritten.</small></span><span class="f2-go">'+I.arr+'</span></button>'+
   '<div class="f2-or">oder</div><div class="f2-chips"><button class="f2-chip" data-fk="Social Media">Social-Media-Post</button><button class="f2-chip" data-fk="Kunden-Mailing">Kunden-Mailing</button></div>'+
   '<div class="f2-chat" id="finnChat"></div>'+askBox('Ihre Frage dazu …'));return}
  view('<div class="f2-hi"><h2>Hallo '+USER+'.</h2><p>Ich finde Inhalte und mache daraus Texte für Ihre Kunden.</p></div>'+
   '<button class="f2-prim" data-fk="Kundenanschreiben"><span class="t"><span class="e">Empfohlen</span><b>Kundenanschreiben erstellen</b><small>Aus einem aktuellen Thema, in vier Schritten.</small></span><span class="f2-go">'+I.arr+'</span></button>'+
-  '<div class="f2-chat" id="finnChat"></div>'+askBox('Thema oder Webinar',['Webinare zur bAV','Schreib Jonas: Kongress?','Ansprechpartner Allianz'])+sugg(['Nachricht schreiben','BU','bAV','Allianz']));cycStart()}
+  '<div class="f2-chat" id="finnChat"></div>'+askBox('Thema oder Webinar',['Webinare zur bAV','Schreib Jonas: Kongress?','Ansprechpersonen Allianz'])+sugg(['Nachricht schreiben','BU','bAV','Allianz']));cycStart()}
 var FAQ=[[/angaben|brauche|unterlagen|was muss/i,'Für die Registrierung brauchen Sie nur Ihre Kontaktdaten, Ihre Firma und, wenn vorhanden, Ihre Registernummer nach §34d oder §34f GewO. Alles Weitere können Sie später im Profil ergänzen. Dauert etwa zwei Minuten.'],
  [/register|registernummer|34d|34f|zulassung|erlaubnis/i,'Mit Ihrer Registernummer aus dem Vermittlerregister können wir Ihre Bildungszeit eindeutig Ihnen zuordnen und Ihren Status im Profil als geprüft anzeigen. Haben Sie die Nummer gerade nicht zur Hand? Dann überspringen Sie den Schritt und tragen sie später nach.'],
  [/daten|datenschutz|dsgvo|sicher|weitergabe/i,'Ihre Daten werden nach DSGVO verarbeitet und nicht verkauft. Gesellschaften sehen Ihre Kontaktdaten nur, wenn Sie selbst Kontakt aufnehmen oder ein Webinar besuchen. Die Sichtbarkeit Ihres Profils steuern Sie jederzeit in den Einstellungen.'],
  [/passwort|kennwort/i,'Ihr Passwort braucht mindestens 8 Zeichen, eine Zahl und einen Großbuchstaben. Vergessen? Über „Einloggen“ können Sie es jederzeit zurücksetzen.'],
  [/kost|preis|geld|gratis|kostenlos/i,'profino ist für Vermittler kostenlos, ohne Abo. Sie registrieren sich in einer Minute und können sofort teilnehmen. <a href="#registrieren" data-close>Jetzt registrieren</a>'],
- [/bildung|idd|stunden|nachweis/i,'Jede Teilnahme an einem Webinar und jede vollständig gesehene Aufzeichnung wird automatisch als Bildungszeit erfasst. Den Nachweis nach IDD laden Sie mit einem Klick als PDF herunter.'],
+ [/bildung|idd|stunden|nachweis/i,'Ihre Teilnahme an bildungsrelevanten Live-Webinaren wird automatisch als Bildungszeit erfasst. Aufzeichnungen zählen nicht. Den Nachweis nach IDD laden Sie mit einem Klick als PDF herunter.'],
  [/versicherer|gesellschaft|allianz|ergo|axa|dabei/i,'Über 60 Versicherer, Verbünde und Finanzdienstleister sind vertreten, darunter Allianz, ERGO, AXA, HDI, R+V und WWK. <a href="#aussteller-logos" data-close>Alle ansehen</a>'],
- [/aussteller|stand|profil|präsent/i,'Als Aussteller präsentieren Sie Produkte, Webinare und Ansprechpartner an einem Ort. <a href="#aussteller" data-close>Infos für Aussteller</a>'],
- [/webinar|termin|live/i,'Jeden Werktag laufen Live-Webinare mit Bildungszeit. <a href="#termine" data-close>Termine dieser Woche</a>']];
+ [/aussteller|gesellschaften|stand|profil|präsent/i,'Als Gesellschaft präsentieren Sie Produkte, Webinare und Ansprechpersonen an einem Ort. <a href="#aussteller" data-close>Infos für Gesellschaften</a>'],
+ [/webinar|termin|live/i,'Jeden Werktag laufen Live-Webinare, bildungsrelevante sind gekennzeichnet. <a href="#termine" data-close>Termine dieser Woche</a>']];
 function say(q){var ch=$('#finnChat');if(!ch)return;hero.classList.add('sm');var vw=body.querySelector('.f2-view');vw&&vw.classList.add('chatting');
  ch.insertAdjacentHTML('beforeend','<div class="f2-b me">'+esc(q)+'</div><div class="f2-b bot f2-typing" id="finnT"><i></i><i></i><i></i></div>');body.scrollTop=body.scrollHeight;setState(1);
  setTimeout(function(){var t=$('#finnT');t&&t.remove();var html='';
@@ -528,10 +528,11 @@ function steps(n,of){var s='';for(var i=0;i<of;i++)s+='<i class="'+(i<=n?'on':''
 function later(){hideCard()}
 
 /* Abholen */
+/* 10.12. (Sarah, Call 08.12.): Finn verspricht keine Bildungszeit mehr pauschal (keine Dauer am Live-Webinar, keine Hochrechnung, Mediathek ohne), Wording Gesellschaften/Ansprechpersonen */
 var TOUR=LAND?[
  ['Hallo, ich bin Finn','Neu bei profino? Ich zeige Ihnen in drei Schritten, was Sie hier erwartet.'],
- ['1 · Live und mit Bildungszeit','Jeden Werktag laufen Webinare mit Versicherern und Fachleuten. Jede Teilnahme zählt automatisch als Bildungszeit.'],
- ['2 · Direkter Draht','Über 60 Gesellschaften mit echten Ansprechpartnern. Nachrichten formuliere ich Ihnen auf Wunsch vor.'],
+ ['1 · Live dabei','Jeden Werktag laufen Webinare mit Versicherern und Fachleuten. Bei bildungsrelevanten Webinaren zählt Ihre Teilnahme automatisch als Bildungszeit.'],
+ ['2 · Direkter Draht','Über 60 Gesellschaften mit echten Ansprechpersonen. Nachrichten formuliere ich Ihnen auf Wunsch vor.'],
  ['3 · Kostenlos','Für Vermittler ohne Abo. In einer Minute registriert.']]:[
  ['Ich bin Finn','Hallo '+USER+'. Ich begleite Sie auf profino und melde mich, wenn etwas für Sie wichtig ist. Darf ich Ihnen in drei Schritten zeigen, wobei ich helfe?'],
  ['1 · Nachrichten','Schreibt Ihnen jemand, schlage ich eine Antwort vor. Sie prüfen sie, gesendet wird erst nach Ihrem Klick.'],
@@ -550,10 +551,10 @@ function message(){show('message','Nachricht von Sandra Weber','Sandra Weber fra
  [['Antwort vorschlagen',function(){talk('Antworte Sandra Weber, dass ich Ihnen die Unterlagen zum BU-Schutz für junge Leute heute noch schicke und viel Erfolg für den Termin wünsche')},1],['Selbst antworten',function(){go('#nachrichten')}],['Später',later]])}
 function news(){var bu=interests.indexOf('BU')>-1;show('news','Wussten Sie schon?',(bu?'Weil Sie sich für BU interessieren: ':'')+'In der Mediathek ist die Aufzeichnung „BU-Schutz für junge Leute“ jetzt online. Gut als Vorbereitung für Kundengespräche mit Berufseinsteigern.',
  [['Ansehen',function(){go('#mediathek')},1],['Später',later],['Weniger davon',function(){hideCard();GAP=90000;T('Verstanden, weniger Neuigkeiten.')}]])}
-function live(){show('live','Gerade live','„Die Zukunft der Krebsmedizin“ mit Markus Kurz läuft seit 12:00 Uhr. Noch 38 Minuten, das gibt 1 h Bildungszeit.',[['Jetzt teilnehmen',function(){go('#webinar')},1],['Nein danke',later]])}
-function goal(){var h=6.5;show('goal','Ihr Jahresziel','Sie haben 6,5 von 15 h Bildungszeit.<div class="f3-meter"><i></i></div>Mit dem laufenden Webinar und dem Kongress kämen Sie schon auf 13,5 h.',[['Bildungszeit ansehen',function(){go('#profil')},1],['Ok',later]]);setTimeout(function(){var m=cb.querySelector('.f3-meter i');m&&(m.style.width=(h/15*100)+'%')},120)}
+function live(){show('live','Gerade live','„Die Zukunft der Krebsmedizin“ mit Markus Kurz läuft seit 12:00 Uhr. Noch 38 Minuten.',[['Jetzt teilnehmen',function(){go('#webinar')},1],['Nein danke',later]])}
+function goal(){var h=6.5;show('goal','Ihr Jahresziel','Sie haben 6,5 von 15 h Bildungszeit.<div class="f3-meter"><i></i></div>Bildungsrelevante Termine sind in der Liveakademie gekennzeichnet.',[['Bildungszeit ansehen',function(){go('#profil')},1],['Ok',later]]);setTimeout(function(){var m=cb.querySelector('.f3-meter i');m&&(m.style.width=(h/15*100)+'%')},120)}
 /* Startseite */
-function lreg(){show('reg','Kostenlos dabei','In einer Minute registriert, ohne Abo. Danach sehen Sie alle Webinare, sammeln Bildungszeit und erreichen die Ansprechpartner direkt.',[['Jetzt registrieren',function(){go('#registrieren')},1],['Erst umschauen',later]])}
+function lreg(){show('reg','Kostenlos dabei','In einer Minute registriert, ohne Abo. Danach sehen Sie alle Webinare, sammeln Bildungszeit und erreichen die Ansprechpersonen direkt.',[['Jetzt registrieren',function(){go('#registrieren')},1],['Erst umschauen',later]])}
 function menu(){var items=REG?[['ask','Frag Finn …'],['regq','Welche Angaben brauche ich?'],['regz','Warum die Registernummer?'],['regd','Was passiert mit meinen Daten?']]:LAND?[['ask','Frag Finn …'],['tour','Kurze Tour'],['termine','Webinare dieser Woche'],['reg','Kostenlos registrieren']]:[['ask','Frag Finn …'],['message','Nachricht beantworten','1 neu'],['news','Was ist neu?'],['live','Gerade live'],['goal','Mein Jahresziel']];
  if(pend.length)items.unshift(['hint',pend.length>1?pend.length+' Hinweise ansehen':'Hinweis ansehen','neu']);items.push(['sleep','Finn schlafen legen']);
  show('menu','Finn','Wobei kann ich helfen?<div class="f3-menu">'+items.map(function(x){return '<button type="button" data-m="'+x[0]+'"'+(x[0]==='ask'?' class="ask"':'')+'>'+esc(x[1])+(x[2]?' <span class="n">'+x[2]+'</span>':'')+'</button>'}).join('')+'</div>',[],{silent:true,focus:'.f3-menu button'});
@@ -565,13 +566,13 @@ fab.onclick=function(){if(deep){setDeep(false);return}if(cur==='menu'){hideCard(
 
 /* Thementipps je Bereich */
 var TIPS=LAND?{
- live:['Diese Woche live','Jeden Werktag laufen Live-Webinare. Jede Teilnahme wird automatisch als Bildungszeit erfasst.','Kostenlos registrieren',function(){go('#registrieren')}],
+ live:['Diese Woche live','Jeden Werktag laufen Live-Webinare. Bei bildungsrelevanten Webinaren wird Ihre Teilnahme automatisch als Bildungszeit erfasst.','Kostenlos registrieren',function(){go('#registrieren')}],
  net:['Netzwerk','Hier haben Sie einen direkten Draht zu Maklerbetreuern und Kollegen. Nachrichten formuliere ich Ihnen auf Wunsch vor.','Finn fragen',function(){talk()}],
  mes:['Gesellschaften','Über 60 Versicherer sind dabei, von Allianz bis WWK. Fragen Sie mich, wer zu Ihrem Thema passt.','Finn fragen',function(){talk('Welche Versicherer sind dabei?')}]}:{
- live:['Liveakademie','Gerade live: „Die Zukunft der Krebsmedizin“ mit Markus Kurz. Noch 38 Minuten, 1 h Bildungszeit.','Jetzt teilnehmen',function(){go('#webinar')}],
+ live:['Liveakademie','Gerade live: „Die Zukunft der Krebsmedizin“ mit Markus Kurz. Noch 38 Minuten.','Jetzt teilnehmen',function(){go('#webinar')}],
  kon:['Kongresse','Spannend gerade: der Altersvorsorge-Kongress „Sicherheit? Rendite? Warum nicht beides?“ mit ERGO, WWK und Allianz.','Vormerken',function(){hideCard();T('Vorgemerkt: Altersvorsorge-Kongress')}],
  tag:['Tagungen','Am 11. November läuft die Tagung „Vom Papierstapel zur KI: Das Maklerbüro 2027“ mit HDI und AXA. Ein Vormittag, sofort umsetzbar.','Anmelden',function(){hideCard();T('Für die Tagung angemeldet')}],
- med:['Mediathek','Neu in der Mediathek: „Zu Lebzeiten alles geregelt“ mit Jana Hoffmann von ERGO. Jede vollständig gesehene Aufzeichnung zählt als Bildungszeit.','Ansehen',function(){go('#video')}],
+ med:['Mediathek','Neu in der Mediathek: „Zu Lebzeiten alles geregelt“ mit Jana Hoffmann von ERGO. Ansehen, wann es Ihnen passt.','Ansehen',function(){go('#video')}],
  mes:['Gesellschaften','Jana Hoffmann von ERGO ist gerade online, um 14:00 Uhr gibt es eine Live-Sprechstunde. Soll ich eine kurze Nachricht an sie vorschlagen?','Nachricht vorschlagen',function(){talk('Schreib Jana Hoffmann, ob Sie mir die neue Tarifübersicht Sterbevorsorge vor der Sprechstunde schicken kann')}],
  net:['Netzwerk','Sie haben zwei Kontaktanfragen, von Petra Lange und Lukas Brandt. Petra Lange ist Maklerin in München.','Anfragen ansehen',function(){go('#profil')}]};
 var catT=null,BUSY=/^(welcome|interests|menu)/;
