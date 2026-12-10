@@ -551,7 +551,8 @@ function message(){show('message','Nachricht von Sandra Weber','Sandra Weber fra
  [['Antwort vorschlagen',function(){talk('Antworte Sandra Weber, dass ich Ihnen die Unterlagen zum BU-Schutz für junge Leute heute noch schicke und viel Erfolg für den Termin wünsche')},1],['Selbst antworten',function(){go('#nachrichten')}],['Später',later]])}
 function news(){var bu=interests.indexOf('BU')>-1;show('news','Wussten Sie schon?',(bu?'Weil Sie sich für BU interessieren: ':'')+'In der Mediathek ist die Aufzeichnung „BU-Schutz für junge Leute“ jetzt online. Gut als Vorbereitung für Kundengespräche mit Berufseinsteigern.',
  [['Ansehen',function(){go('#mediathek')},1],['Später',later],['Weniger davon',function(){hideCard();GAP=90000;T('Verstanden, weniger Neuigkeiten.')}]])}
-function live(){show('live','Gerade live','„Die Zukunft der Krebsmedizin“ mit Markus Kurz läuft seit 12:00 Uhr. Noch 38 Minuten.',[['Jetzt teilnehmen',function(){go('#webinar')},1],['Nein danke',later]])}
+/* 10.12. (Sarah): Live-Hinweise ohne Restzeit, nur Startzeit */
+function live(){show('live','Gerade live','„Die Zukunft der Krebsmedizin“ mit Markus Kurz läuft seit 12:00 Uhr.',[['Jetzt teilnehmen',function(){go('#webinar')},1],['Nein danke',later]])}
 function goal(){var h=6.5;show('goal','Ihr Jahresziel','Sie haben 6,5 von 15 h Bildungszeit.<div class="f3-meter"><i></i></div>Bildungsrelevante Termine sind in der Liveakademie gekennzeichnet.',[['Bildungszeit ansehen',function(){go('#profil')},1],['Ok',later]]);setTimeout(function(){var m=cb.querySelector('.f3-meter i');m&&(m.style.width=(h/15*100)+'%')},120)}
 /* Startseite */
 function lreg(){show('reg','Kostenlos dabei','In einer Minute registriert, ohne Abo. Danach sehen Sie alle Webinare, sammeln Bildungszeit und erreichen die Ansprechpersonen direkt.',[['Jetzt registrieren',function(){go('#registrieren')},1],['Erst umschauen',later]])}
@@ -569,7 +570,7 @@ var TIPS=LAND?{
  live:['Diese Woche live','Jeden Werktag laufen Live-Webinare. Bei bildungsrelevanten Webinaren wird Ihre Teilnahme automatisch als Bildungszeit erfasst.','Kostenlos registrieren',function(){go('#registrieren')}],
  net:['Netzwerk','Hier haben Sie einen direkten Draht zu Maklerbetreuern und Kollegen. Nachrichten formuliere ich Ihnen auf Wunsch vor.','Finn fragen',function(){talk()}],
  mes:['Gesellschaften','Über 60 Versicherer sind dabei, von Allianz bis WWK. Fragen Sie mich, wer zu Ihrem Thema passt.','Finn fragen',function(){talk('Welche Versicherer sind dabei?')}]}:{
- live:['Liveakademie','Gerade live: „Die Zukunft der Krebsmedizin“ mit Markus Kurz. Noch 38 Minuten.','Jetzt teilnehmen',function(){go('#webinar')}],
+ live:['Liveakademie','Gerade live seit 12:00 Uhr: „Die Zukunft der Krebsmedizin“ mit Markus Kurz.','Jetzt teilnehmen',function(){go('#webinar')}],
  kon:['Kongresse','Spannend gerade: der Altersvorsorge-Kongress „Sicherheit? Rendite? Warum nicht beides?“ mit ERGO, WWK und Allianz.','Vormerken',function(){hideCard();T('Vorgemerkt: Altersvorsorge-Kongress')}],
  tag:['Tagungen','Am 11. November läuft die Tagung „Vom Papierstapel zur KI: Das Maklerbüro 2027“ mit HDI und AXA. Ein Vormittag, sofort umsetzbar.','Anmelden',function(){hideCard();T('Für die Tagung angemeldet')}],
  med:['Mediathek','Neu in der Mediathek: „Zu Lebzeiten alles geregelt“ mit Jana Hoffmann von ERGO. Ansehen, wann es Ihnen passt.','Ansehen',function(){go('#video')}],
