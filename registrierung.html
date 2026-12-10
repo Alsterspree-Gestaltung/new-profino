@@ -590,7 +590,8 @@ function tagCloud(){const all=[...new Set(visTopics().flatMap(t=>D.sub[t]))];
 const S={step:'konto',role:'vermittler',d:{anrede:'',vorname:'',nachname:'',email:'',tel:'',geb:'',pw:'',pw2:'',agb:false,nl:false,firma:'',str:'',nr:'',plz:'',ort:'',ma:'',pos:'',ums:'',aussteller:'',zul:[],ids:{},regs:[{id:'',z:''}],erl:[],eids:{},welt:[],topics:[],subs:[],magazin:''}};
 /* Rollenwahl reaktiviert (13.11.): Rolle zuerst, danach Welt für alle Rollen; Aussteller-Auswahl klappt direkt unter der Rollenkarte auf, Sonstige ohne Zulassungs-/Erlaubnisabfrage */
 /* Fork nach der Welt: Versicherung fragt die Zulassung nach § 34d ab, Investment die Erlaubnis nach § 34f/KWG, beide Welten beides */
-const ROLES=[['vermittler',I.broker,'Webinarteilnehmer/in','Webinare besuchen, Bildungszeit sammeln, Versicherer kontaktieren'],['aussteller',I.hall,'Mitarbeiter*in eines Ausstellers','Den Auftritt Ihrer Gesellschaft auf profino betreuen'],['sonstige',I.other,'Sonstige','Zum Beispiel Verband, Presse oder Pool']];
+const ROLES=[['vermittler',I.broker,'Webinarteilnehmer/in','Webinare besuchen, Bildungszeit sammeln, Versicherer kontaktieren'],['aussteller',I.hall,'Mitarbeiter*in einer Gesellschaft','Den Auftritt Ihrer Gesellschaft auf profino betreuen'],['sonstige',I.other,'Sonstige','Zum Beispiel Verband, Presse oder Pool']];
+/* 10.12. (Niels/Sarah, Call 08.12.): kein Messe-Wording, Rolle heißt „Mitarbeiter*in einer Gesellschaft“ statt „eines Ausstellers“ */
 /* Themen-Verfeinerung (Schritt "fokus"/Tags) entfällt (13.11.): Nur noch die Kategorienauswahl aus "themen" bleibt, je Welt gefiltert */
 const FLOWS={
  vermittler:()=>['konto','rolle','welt','firma',...(S.d.welt.includes('inv')&&!S.d.welt.includes('vers')?[]:['zulassung']),...(S.d.welt.includes('inv')?['erlaubnis']:[]),'themen','abschluss'],
@@ -627,7 +628,7 @@ const actions=(next='Weiter',{back=true,hint=''}={})=>`${hint}<div class="action
 
 /* Views */
 const V={
- konto:()=>`<div class="head"><h1>Kostenlos registrieren</h1><p>Mit Ihrem Konto sammeln Sie anrechenbare Bildungszeit in Live-Webinaren und der Mediathek.</p></div>
+ konto:()=>`<div class="head"><h1>Kostenlos registrieren</h1><p>Mit Ihrem Konto sammeln Sie anrechenbare Bildungszeit in bildungsrelevanten Live-Webinaren.</p><!-- 10.12. (Sarah): Mediathek gibt nie Bildungszeit --></div>
   <div class="mobile-benefit">${I.clock}<span>Über 40.000 Vermittler bilden sich auf profino weiter. Kostenlos und ohne Abo.</span></div>
   <div class="grid">
    <div class="fld full" data-f="anrede"><span class="lbl" id="anr-l">Anrede</span>
@@ -738,7 +739,7 @@ const V={
   <div class="finn"><span class="finn-av">${I.feather}</span><div class="finn-b"><span class="caption">Finn, Ihr Assistent auf profino</span><p>Hallo ${esc(anr())||'und willkommen'}! Ich habe schon passende Webinare zu ${S.d.topics.length?esc(S.d.topics.slice(0,2).join(' und ')):'Ihren Themen'} für Sie gefunden. Sobald Ihre E-Mail bestätigt ist, zeige ich Ihnen alles.</p></div></div>
   <div class="next">
    <div class="nx"><span class="ik">${I.mail}</span><div><b>E-Mail bestätigen</b><span>Der Link ist 24&nbsp;Stunden gültig.</span></div></div>
-   <div class="nx"><span class="ik c-live">${I.live}</span><div><b>Erstes Webinar wählen</b><span>Passend zu Ihren Themen, mit Bildungszeit.</span></div></div>
+   <div class="nx"><span class="ik c-live">${I.live}</span><div><b>Erstes Webinar wählen</b><span>Passend zu Ihren Themen.</span></div></div>
    <div class="nx"><span class="ik c-netzwerk">${I.user}</span><div><b>Profil vervollständigen</b><span>Foto und Kontaktdaten für Ihr Netzwerk.</span></div></div>
   </div>
   <div class="actions"><span></span><a class="btn btn-primary" href="portal.html?welt=${S.d.welt.length===2?'beide':S.d.welt[0]||'vers'}" target="_blank" rel="noopener" style="text-decoration:none">Zur Plattform</a></div>
@@ -769,7 +770,7 @@ const SIDE={
   <div class="plist">${[['Webinare','von Fondsgesellschaften und Vermögensverwaltern'],['Fachwissen','zu Fonds, ETF, Sachwerten und Regulierung'],['Ihre Angaben','bestimmen, welche Inhalte Sie zuerst sehen']].map(([a,b])=>`<div class="row"><span class="c2ck"></span><div><div>${a}</div><div class="small" style="color:var(--on-brand-2)">${b}</div></div></div>`).join('')}</div>`,
  abschluss:()=>`<span class="eyebrow" style="color:var(--accent-brand)">Dankeschön</span><h2>procontra, kostenlos für Sie.</h2>
   <figure class="issue"><img src="${MAG.src}" alt="procontra ${MAG.nr}, Titel: ${MAG.title}" width="296" height="390"><figcaption><span class="caption" style="color:var(--accent-brand)">Aktuelle Ausgabe</span><span>${MAG.nr} · ${MAG.date}</span><span class="small" style="color:var(--on-brand-2)">${MAG.title}. ${MAG.sub}</span></figcaption></figure>`,
- fertig:()=>`<span class="eyebrow" style="color:var(--accent-brand)">Konto angelegt</span><h2>Schön, dass Sie dabei sind.</h2><p class="lead">Ihr nächstes Live-Webinar startet bald. Bildungszeit wird ab der ersten Minute erfasst.</p>`
+ fertig:()=>`<span class="eyebrow" style="color:var(--accent-brand)">Konto angelegt</span><h2>Schön, dass Sie dabei sind.</h2><p class="lead">Ihr nächstes Live-Webinar startet bald. Bei bildungsrelevanten Webinaren wird Ihre Bildungszeit automatisch erfasst.</p>`
 };
 
 function renderStepper(){
