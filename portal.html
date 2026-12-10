@@ -108,6 +108,8 @@
   --shadow-soft:0 24px 60px -8px rgba(0,34,49,.16);
   /* 10.12. (Florian): Tour mit Finn, Spotlight. Rest der Oberfläche in Graustufen plus heller Schleier, hervorgehobenes Element bleibt farbig */
   --tour-veil:rgba(255,255,255,.42); --tour-ring:var(--action); --tour-pad:8px;
+  /* 10.12. (Florian): mehr Luft links/rechts in der Pille, damit Text (z. B. Navigation) nicht am Ring klebt. Gilt für breite Ziele, runde Icons behalten --tour-pad */
+  --tour-pad-x:22px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -2132,7 +2134,7 @@ const INTRO=[
  {sel:'.top .nav',m:'.tabbar',t:'Alle Bereiche',p:'Liveakademie, Kongresse, Tagungen und Mediathek haben eigene Bereiche. Unter Gesellschaften erreichen Sie Versicherer und ihre Ansprechpersonen direkt.',pm:'Unten wechseln Sie zwischen Übersicht, Liveakademie, Mediathek und Kongressen. Tagungen und Gesellschaften finden Sie unter Mehr.'},
  {sel:'#swrap .sbox',t:'Suche',p:'Webinare, Aufzeichnungen, Gesellschaften und Personen finden Sie über die Suche. Am Rechner geht das auch mit ⌘K.',pm:'Webinare, Aufzeichnungen, Gesellschaften und Personen finden Sie über die Suche.'},
  {sel:'#liveBtn',t:'Gerade live',p:'Läuft ein Webinar, erscheint dieses Symbol mit rotem Punkt. Ein Klick, und Sie sind im Webinarraum.'},
- {sel:'.top .acts [data-r="kalender"]',to:'#bellBtn',t:'Termine und Nachrichten',p:'Ihr Kalender mit allen angemeldeten Terminen, daneben Nachrichten von Ansprechpersonen und Hinweise, etwa wenn ein Nachweis bereitliegt.'},
+ {sel:'.top .acts [data-r="kalender"]',to:'#bellBtn',tight:1,t:'Termine und Nachrichten',p:'Ihr Kalender mit allen angemeldeten Terminen, daneben Nachrichten von Ansprechpersonen und Hinweise, etwa wenn ein Nachweis bereitliegt.'},
  {sel:'#meBtn',t:'Ihr Profil',p:'Themen, Register-IDs und Ihre Nachweise verwalten Sie im Profil.'},
  {sel:'#themeBtn',t:'Hell oder dunkel',p:'Abends wechselt profino von selbst in die dunkle Ansicht. Hier stellen Sie es jederzeit um.'},
  {sel:'.f2-launch.f3 .f3-fig',t:'Fragen?',p:'Ich bin immer hier unten rechts. Ein Klick auf die Feder genügt, auch für diese Tour.',last:1}];
@@ -2149,9 +2151,9 @@ function maybeIntro(force){let done=false;try{done=localStorage.getItem('pf-intr
  const ring=document.createElement('div');ring.className='tour-ring';ring.setAttribute('aria-hidden','true');
  document.body.append(block,grey,ring);document.documentElement.classList.add('tour-on');
  let i=0,cur=null,raf=0,live=true,moving=false;const R={x:innerWidth-60,y:innerHeight-60,w:0,h:0,r:0};
- const pad=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tour-pad'))||8;
+ const tok=(n,d)=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n))||d;
  const goal=()=>{const s=steps[i],el=pick(s);if(!el)return null;let r=el.getBoundingClientRect();if(s.to){const b=$(s.to);if(vis(b)){const q=b.getBoundingClientRect();r={left:Math.min(r.left,q.left),top:Math.min(r.top,q.top),right:Math.max(r.right,q.right),bottom:Math.max(r.bottom,q.bottom)}}}
-  const p=pad(),x=Math.max(3,r.left-p),y=Math.max(3,r.top-p),w=Math.min(innerWidth-3,r.right+p)-x,h=Math.min(innerHeight-3,r.bottom+p)-y;return{x,y,w,h,r:h<=72?h/2:Math.min(24,h/2)}};
+  const p=tok('--tour-pad',8),px=r.right-r.left>72&&!s.tight?tok('--tour-pad-x',22):p,/* Icon-Gruppe eng, sonst überlappt der Ring die Nachbar-Icons */x=Math.max(3,r.left-px),y=Math.max(3,r.top-p),w=Math.min(innerWidth-3,r.right+px)-x,h=Math.min(innerHeight-3,r.bottom+p)-y;return{x,y,w,h,r:h<=72?h/2:Math.min(24,h/2)}};
  const hole=g=>{const W=innerWidth,H=innerHeight;if(!g||g.w<=0)return'none';const{x,y,w,h}=g,r=Math.min(g.r,w/2,h/2);
   return`path(evenodd,"M0 0H${W}V${H}H0Z M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x} ${y+h-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z")`};
  const paint=()=>{if(!cur||R.w<1){grey.style.clipPath='none';ring.classList.remove('on');return}grey.style.clipPath=hole(R);Object.assign(ring.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px',borderRadius:R.r+'px'});ring.classList.add('on')};
