@@ -349,6 +349,12 @@ main{min-height:0;overflow-x:clip}
 .icsbtn:hover,.icsbtn:focus-visible{border-color:var(--action);color:var(--action);outline:none}
 .icsbtn.onlight{width:44px;height:44px;border:0;background:var(--muted);color:var(--ink)}
 .icsbtn.onlight:hover,.icsbtn.onlight:focus-visible{background:var(--action);color:#fff}
+/* 10.12. (Florian): iCal-Button auf farbigen Karten in deren Farbwelt (Glas-Fläche wie Datums-Pille, Icon und Hover in der Kartenfarbe) statt Petrol */
+:is(.has-bgv,.ht.on) .icsbtn.onlight{background:var(--ics-glass);color:var(--aura-action)}
+:is(.has-bgv,.ht.on) .icsbtn.onlight:hover,:is(.has-bgv,.ht.on) .icsbtn.onlight:focus-visible{background:var(--aura-action);color:var(--ics-on-aura)}
+#nextRail>.has-bgv:not(.act) .icsbtn.onlight{background:var(--muted);color:var(--ink)}
+:is(.has-bgv,.ht.on){--ics-glass:rgba(255,255,255,.65);--ics-on-aura:#fff}
+html[data-theme=dark] :is(.has-bgv,.ht.on){--ics-glass:rgba(255,255,255,.1);--ics-on-aura:var(--on-invert)}
 .nacts{display:flex;align-items:center;gap:8px;align-self:flex-start}
 .bzpill.nobz{border-style:dashed;color:var(--ink-3,var(--muted,inherit))}
 .row .go{color:var(--action);display:flex;gap:4px;align-items:center;font-size:var(--t-small);white-space:nowrap}
@@ -2958,6 +2964,11 @@ T.apply(T.mode());ui()})()</script>
  #segYear button{flex:1;padding:0 4px;min-width:0}
  .archive{padding-top:8px;padding-bottom:16px;margin-top:-8px}
  .arch .kvp.kvimg{transform:none!important}
+}
+/* 10.12. (Florian): mobil steht in der Menüleiste nur die Bildmarke, die Wortmarke entfällt (kein Anschnitt mehr) */
+@media (max-width:899px){
+ html .top .logo{max-width:28px}
+ html .top .logo svg g[fill="currentColor"]{opacity:0}
 }
 @media (max-width:374px){
  .acts .iconbtn{width:34px!important}
