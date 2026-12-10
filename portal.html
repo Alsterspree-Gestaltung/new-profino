@@ -436,7 +436,7 @@ main{min-height:0;overflow-x:clip}
 .inputpill input::placeholder{color:var(--ink-2)}
 /* 10.12. (Florian): Webinar-Chat mit @-Erwähnungen statt Antworten/Reaktionen wie in Nachrichten */
 .line{position:relative}.line .mention{color:var(--action);font-weight:400;background:var(--tint);border-radius:6px;padding:0 4px}
-.lcat{position:absolute;right:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font:inherit;font-size:var(--t-small);line-height:1;display:grid;place-items:center;padding:0 0 2px;opacity:0;transition:opacity .2s;cursor:pointer}/* 10.12. (Florian): @ optisch mittig, Glyphe sitzt sonst zu tief */
+.lcat{position:absolute;right:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font:inherit;font-size:var(--t-small);line-height:1;display:grid;place-items:center;padding:0 0 3px;opacity:0;transition:opacity .2s;cursor:pointer}/* 10.12. (Florian): @ optisch mittig, Glyphe sitzt sonst zu tief (3px) */
 .line:hover .lcat,.line:focus-within .lcat{opacity:1}.lcat:hover{color:var(--action);border-color:var(--action)}
 @media (hover:none){.lcat{opacity:1;background:none;border-color:transparent}}
 /* 10.12. (Sarah/Florian): Sichtbarkeit im Live-Chat auf Gegenseitigkeit (wie Lesebestätigung bei WhatsApp): wer unsichtbar ist, wird nicht angezeigt, kann nicht kontaktiert werden und sieht/kontaktiert selbst niemanden */
