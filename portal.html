@@ -106,6 +106,8 @@
   --gutter:max(16px,env(safe-area-inset-left,0px));
   --ease:cubic-bezier(.22,.8,.24,1);
   --shadow-soft:0 24px 60px -8px rgba(0,34,49,.16);
+  /* 10.12. (Florian): Tour mit Finn, Spotlight. Rest der Oberfläche in Graustufen plus heller Schleier, hervorgehobenes Element bleibt farbig */
+  --tour-veil:rgba(255,255,255,.42); --tour-ring:var(--action); --tour-pad:8px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -1330,17 +1332,16 @@ b,strong{font-weight:400}
 .pv-sec{display:flex;flex-direction:column;gap:10px}.pv-sec p{margin:0}.pv-tags{display:flex;flex-wrap:wrap;gap:8px}
 .pv-f{display:flex;flex-direction:column;gap:10px;padding-top:4px;border-top:1px solid var(--line);padding-top:20px}.pv-f .btn{align-self:flex-start}
 button.link{background:none;border:0;font:inherit;cursor:pointer;padding:0}
-.intro-on .f3-bub,.intro-on .f3-card{display:none!important}
-.intro{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}.intro.show{opacity:1}
-.intro-hl{position:fixed;border-radius:var(--r-inner,12px);box-shadow:0 0 0 9999px rgba(0,20,28,.45),0 0 0 2px var(--accent);transition:all .45s var(--ease);opacity:0}
-.intro-card{pointer-events:auto;position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow-soft),0 0 0 1px var(--line);padding:20px;display:grid;grid-template-columns:auto 1fr;gap:12px 14px;transform:translateY(12px);transition:transform .45s var(--ease)}
-.intro.show .intro-card{transform:none}
-.intro-av{width:40px;height:40px;border-radius:50%;background:var(--tint);display:grid;place-items:center}.intro-av svg{width:18px;height:20px}
-.intro-tx{display:flex;flex-direction:column;gap:4px}.intro-tx b{font-weight:400;font-size:var(--t-title,1.15rem)}.intro-tx p{margin:0;color:var(--ink-2)}
-.intro-f{grid-column:1/-1;display:flex;align-items:center;gap:16px}.intro-f .btn{margin-left:auto}
-.intro-dots{display:flex;gap:6px}.intro-dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .3s var(--ease),background .3s}.intro-dots i.on{width:18px;background:var(--action)}
-@media (max-width:699px){.intro.iat .intro-card{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px))}.intro-card{left:16px;right:16px;width:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
-@media (prefers-reduced-motion:reduce){.intro,.intro-hl,.intro-card{transition:none}}
+/* 10.12. (Florian): Onboarding-Tour neu. Finn erklärt in seiner Sprechblase unten rechts, das erklärte Element bleibt farbig, alles andere wird grau (Graustufen statt Abdunkeln). Finn liegt über dem Grau und bleibt farbig. */
+html.tour-on .f3-bub,html.tour-on span.f3-info.f3-info{display:none!important}
+.tour-grey{position:fixed;inset:0;z-index:84;pointer-events:none;background:var(--tour-veil);-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1);opacity:0;transition:opacity .35s var(--ease)}
+.tour-block{position:fixed;inset:0;z-index:83;pointer-events:auto;cursor:default}
+.tour-ring{position:fixed;z-index:84;pointer-events:none;border-radius:var(--r-inner);box-shadow:0 0 0 2px var(--tour-ring),0 0 0 8px color-mix(in srgb,var(--tour-ring) 14%,transparent);opacity:0;transition:opacity .3s var(--ease)}
+.tour-on .tour-grey{opacity:1}.tour-on .tour-ring.on{opacity:1}
+.tour-on .f2-launch.f3{z-index:85}
+.f3-card .tour-n{display:block;margin-top:10px;color:var(--f2-ink2);font-size:var(--t-caption,.78rem)}
+.f3-card .tour-n+.f3-steps{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.tour-grey,.tour-ring{transition:none}}
 </style>
 <header class="top" id="top">
   <div class="wrap top-in">
@@ -2123,22 +2124,54 @@ function themenModal(){if($('#tmodal'))return;const k=WELT||'vers',cats=new Set(
    INT={cats:[...cats],tags:[]};saveInt();try{localStorage.setItem('pf-themen','1')}catch(e){}
    d.classList.remove('show');setTimeout(()=>{d.remove();lockScroll(false);if(route==='home')softGo()},300);setTimeout(()=>toast('Ihre Empfehlungen sind eingerichtet'),350);setTimeout(()=>maybeIntro(),1400)})};
  render();requestAnimationFrame(()=>{d.classList.add('show');const f=$('[data-thc]',d);f&&f.focus({preventScroll:true})})}
-/* 29.10.: Einmaliges Intro zum Launch. Finn zeigt in 5 Schritten, was neu ist. Überspringbar. ?intro startet es erneut. */
-const INTRO=[[null,'Hallo, ich bin Finn','profino sieht jetzt neu aus. Ich begleite Sie ab sofort und zeige Ihnen in fünf Schritten, wo Sie was finden.'],
- ['.hello .bento','Ihre Übersicht','Bildungszeit, Termine, Merkliste und Kontaktanfragen sehen Sie jetzt auf einen Blick.'],
- ['.top .nav,.tabbar','Alle Veranstaltungen','Liveakademie, Kongresse und Tagungen haben eigene Bereiche. Bei bildungsrelevanten Terminen wird die Bildungszeit automatisch erfasst.'],
- ['.top [data-r="kalender"]','Ihr Kalender','Hier stehen alle Termine. Ihre Teilnahmen markiere ich automatisch.'],
- ['#meBtn','Nachweise im Profil','Teilnahmebestätigungen laden Sie unter Weiterbildung und Nachweise herunter. Fragen? Ich bin unten rechts.']];
-function maybeIntro(force){let done=false;try{done=localStorage.getItem('pf-intro')==='1'}catch(e){}if((done&&!force)||$('#intro')||$('.wmodal')||(!thDone()&&!force)||$('#gate'))return;if(route!=='home')return;
- let i=0;const d=document.createElement('div');d.className='intro';d.id='intro';d.innerHTML=`<div class="intro-hl" aria-hidden="true"></div><div class="intro-card" role="dialog" aria-modal="false" aria-labelledby="inT"><span class="intro-av" aria-hidden="true"><svg viewBox="0 0 34 38"><path fill="#ff2f8e" d="M7.2318 37.1773C7.7537 35.3115 8.5408 32.6857 9.5965 28.8895C14.1984 28.0744 16.1024 29.5374 19.0247 23.7044C16.6532 24.5157 13.7938 22.1996 13.9468 21.1945C14.1015 20.1913 20.5989 21.9184 24.854 15.1658C19.4905 16.4882 17.7752 13.5774 18.4671 13.1385C20.0634 12.1239 24.8013 12.7167 27.3275 9.9674C28.6297 8.5519 29.24 5.111 28.7096 3.8836C28.0738 2.3997 24.1944 0.1862 22.0558 0.3952C19.9172 0.6023 16.5631 9.4962 15.5669 9.4278C14.5741 9.3575 14.3718 5.4416 16.1092 1.8031C14.2783 2.7094 10.9225 5.5252 9.8702 7.9325C7.9101 12.4108 10.0538 22.6879 9.367 23.0527C8.6785 23.4194 6.3648 18.3388 5.6746 16.0341C4.7311 19.5662 4.709 23.104 7.4647 27.8027C6.426 30.8864 5.8582 34.4356 5.7715 36.2406C5.7307 37.6827 7.0023 37.9924 7.2318 37.1773Z"/></svg></span><div class="intro-tx"><span class="caption muted" id="inN"></span><b id="inT"></b><p class="small" id="inP"></p></div><div class="intro-f"><span class="intro-dots" id="inD"></span><button type="button" class="link small" data-in-skip>Überspringen</button><button type="button" class="btn btn-primary btn-sm" data-in-next>Weiter</button></div></div>`;
- document.body.appendChild(d);document.body.classList.add('intro-on');const hl=$('.intro-hl',d);
- const end=()=>{document.body.classList.remove('intro-on');try{localStorage.setItem('pf-intro','1')}catch(e){}d.classList.remove('show');setTimeout(()=>d.remove(),300);removeEventListener('resize',place);document.removeEventListener('keydown',key)};
- const tgt=()=>{const sel=INTRO[i][0];if(!sel)return null;for(const q of sel.split(',')){const el=$(q);if(el&&el.offsetWidth)return el}return null};
- const place=()=>{const el=tgt();if(!el){hl.style.opacity=0;d.classList.remove('iat');return}const r=el.getBoundingClientRect();if((r.top<0||r.bottom>innerHeight)&&!place.sc){place.sc=1;el.scrollIntoView({block:'center',behavior:'instant'});return requestAnimationFrame(place)}place.sc=0;const p=8;Object.assign(hl.style,{opacity:1,left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});const ch=$('.intro-card',d).offsetHeight;d.classList.toggle('iat',r.bottom>innerHeight-ch-110&&r.top>innerHeight*.3)};
- const show=()=>{const s=INTRO[i];$('#inN',d).textContent=`Schritt ${i+1} von ${INTRO.length}`;$('#inT',d).textContent=s[1];$('#inP',d).textContent=s[2];$('#inD',d).innerHTML=INTRO.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('[data-in-next]',d).textContent=i===INTRO.length-1?'Los geht’s':'Weiter';place()};
- const key=e=>{if(e.key==='Escape')end()};document.addEventListener('keydown',key);addEventListener('resize',place);
- $('[data-in-next]',d).addEventListener('click',()=>{if(i<INTRO.length-1){i++;show()}else end()});$('[data-in-skip]',d).addEventListener('click',end);
- show();requestAnimationFrame(()=>d.classList.add('show'))}
+/* 29.10.: Einmaliges Intro zum Launch. ?intro startet es erneut. */
+/* 10.12. (Florian): Intro als Tour mit Finn umgebaut. Finns Sprechblase (unten rechts) trägt Text, Schrittanzeige, Weiter/Zurück/Überspringen. Spotlight: Rest grau, Ziel farbig. Auch über Finns Menü „Tour durch profino“ startbar. Texte ohne Bildungszeit-Versprechen, Wording Gesellschaften. */
+const INTRO=[
+ {t:'Hallo, ich bin Finn',p:'profino sieht jetzt neu aus. Ich zeige Ihnen in wenigen Schritten, wo Sie was finden.'},
+ {sel:'.hello .bento',m:'.hello .bz',t:'Ihre Übersicht',p:'Ihre Bildungszeit, die nächsten Termine und Ihre Merkliste sehen Sie hier auf einen Blick.',pm:'Ihre gesammelte Bildungszeit sehen Sie gleich oben auf der Übersicht. Darunter folgen Termine und Merkliste.'},
+ {sel:'.top .nav',m:'.tabbar',t:'Alle Bereiche',p:'Liveakademie, Kongresse, Tagungen und Mediathek haben eigene Bereiche. Unter Gesellschaften erreichen Sie Versicherer und ihre Ansprechpersonen direkt.',pm:'Unten wechseln Sie zwischen Übersicht, Liveakademie, Mediathek und Kongressen. Tagungen und Gesellschaften finden Sie unter Mehr.'},
+ {sel:'#swrap .sbox',t:'Suche',p:'Webinare, Aufzeichnungen, Gesellschaften und Personen finden Sie über die Suche. Am Rechner geht das auch mit ⌘K.',pm:'Webinare, Aufzeichnungen, Gesellschaften und Personen finden Sie über die Suche.'},
+ {sel:'#liveBtn',t:'Gerade live',p:'Läuft ein Webinar, erscheint dieses Symbol mit rotem Punkt. Ein Klick, und Sie sind im Webinarraum.'},
+ {sel:'.top .acts [data-r="kalender"]',to:'#bellBtn',t:'Termine und Nachrichten',p:'Ihr Kalender mit allen angemeldeten Terminen, daneben Nachrichten von Ansprechpersonen und Hinweise, etwa wenn ein Nachweis bereitliegt.'},
+ {sel:'#meBtn',t:'Ihr Profil',p:'Themen, Register-IDs und Ihre Nachweise verwalten Sie im Profil.'},
+ {sel:'#themeBtn',t:'Hell oder dunkel',p:'Abends wechselt profino von selbst in die dunkle Ansicht. Hier stellen Sie es jederzeit um.'},
+ {sel:'.f2-launch.f3 .f3-fig',t:'Fragen?',p:'Ich bin immer hier unten rechts. Ein Klick auf die Feder genügt, auch für diese Tour.',last:1}];
+let TOUR=null;
+function maybeIntro(force){let done=false;try{done=localStorage.getItem('pf-intro')==='1'}catch(e){}if((done&&!force)||TOUR||$('.wmodal')||(!thDone()&&!force)||$('#gate'))return;if(route!=='home')return;
+ const F=window.FINN3,card=$('.f3-card');if(!F||!card)return;
+ const mob=()=>matchMedia('(max-width:899px)').matches,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'};
+ const pick=s=>{const q=mob()&&s.m?s.m:s.sel;if(!q)return null;const el=$(q);return vis(el)?el:(s.m&&!mob()&&vis($(s.m))?$(s.m):null)};
+ /* Nur Stationen zeigen, die es in dieser Ansicht gibt (z. B. Live-Symbol nur, wenn etwas live ist) */
+ const steps=INTRO.filter(s=>!s.sel||pick(s));
+ const grey=document.createElement('div');grey.className='tour-grey';grey.setAttribute('aria-hidden','true');
+ const block=document.createElement('div');block.className='tour-block';block.setAttribute('aria-hidden','true');
+ const ring=document.createElement('div');ring.className='tour-ring';ring.setAttribute('aria-hidden','true');
+ document.body.append(block,grey,ring);document.documentElement.classList.add('tour-on');
+ let i=0,cur=null,raf=0,live=true,moving=false;const R={x:innerWidth-60,y:innerHeight-60,w:0,h:0,r:0};
+ const pad=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tour-pad'))||8;
+ const goal=()=>{const s=steps[i],el=pick(s);if(!el)return null;let r=el.getBoundingClientRect();if(s.to){const b=$(s.to);if(vis(b)){const q=b.getBoundingClientRect();r={left:Math.min(r.left,q.left),top:Math.min(r.top,q.top),right:Math.max(r.right,q.right),bottom:Math.max(r.bottom,q.bottom)}}}
+  const p=pad(),x=Math.max(3,r.left-p),y=Math.max(3,r.top-p),w=Math.min(innerWidth-3,r.right+p)-x,h=Math.min(innerHeight-3,r.bottom+p)-y;return{x,y,w,h,r:h<=72?h/2:Math.min(24,h/2)}};
+ const hole=g=>{const W=innerWidth,H=innerHeight;if(!g||g.w<=0)return'none';const{x,y,w,h}=g,r=Math.min(g.r,w/2,h/2);
+  return`path(evenodd,"M0 0H${W}V${H}H0Z M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x} ${y+h-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z")`};
+ const paint=()=>{if(!cur||R.w<1){grey.style.clipPath='none';ring.classList.remove('on');return}grey.style.clipPath=hole(R);Object.assign(ring.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px',borderRadius:R.r+'px'});ring.classList.add('on')};
+ /* Spotlight gleitet von Station zu Station und folgt beim Scrollen */
+ const loop=()=>{if(!live)return;cur=goal();if(cur){const k=red||!moving?1:.2;['x','y','w','h','r'].forEach(n=>R[n]+=(cur[n]-R[n])*k);if(Math.abs(cur.x-R.x)+Math.abs(cur.y-R.y)+Math.abs(cur.w-R.w)<.5)moving=false}paint();raf=requestAnimationFrame(loop)};
+ const into=el=>{const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-(mob()?260:40))el.scrollIntoView({block:mob()?'start':'center',behavior:red?'auto':'smooth'})};
+ const end=done=>{if(!live)return;live=false;cancelAnimationFrame(raf);mo.disconnect();document.removeEventListener('keydown',key,true);document.documentElement.classList.remove('tour-on');ring.classList.remove('on');grey.style.opacity=0;setTimeout(()=>{grey.remove();ring.remove();block.remove();TOUR=null},350);try{localStorage.setItem('pf-intro','1')}catch(e){}if(card.classList.contains('show'))F.hide();if(done)F.act('hallo')};
+ const step=n=>{i=Math.max(0,Math.min(steps.length-1,n));const s=steps[i],el=s.sel?pick(s):null,first=i===0,last=i===steps.length-1;if(el&&!s.sel.includes('f3-fig'))into(el);
+  if(!cur){const g=goal();if(g){R.x=g.x+g.w/2;R.y=g.y+g.h/2;R.w=0;R.h=0}}moving=true;
+  const txt=(mob()&&s.pm)||s.p,bars=steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+  const acts=[[last?'Los geht’s':first?'Tour starten':'Weiter',()=>last?end(true):step(i+1),1]];
+  if(!first)acts.push(['Zurück',()=>step(i-1)]);if(!last)acts.push(['Überspringen',()=>end(false)]);
+  F.show('tour'+i,s.t,`${esc(txt)}<span class="tour-n">Schritt ${i+1} von ${steps.length}</span><div class="f3-steps" aria-hidden="true">${bars}</div>`,acts,{silent:!first,focus:'.f3-acts .pri'});
+  if(first)F.act('hallo')};
+ /* Schließt jemand die Sprechblase (×, Esc, Wischen), endet die Tour */
+ const mo=new MutationObserver(()=>{if(!card.classList.contains('show'))end(false)});
+ const key=e=>{if(e.key==='ArrowRight'){e.preventDefault();i<steps.length-1?step(i+1):end(true)}else if(e.key==='ArrowLeft'&&i>0){e.preventDefault();step(i-1)}else if(e.key==='Escape')end(false)};
+ document.addEventListener('keydown',key,true);
+ TOUR={end};step(0);setTimeout(()=>mo.observe(card,{attributes:true,attributeFilter:['class']}),50);raf=requestAnimationFrame(loop)}
+window.pfTour=()=>{if(TOUR)return;if(route!=='home'){location.hash='#home';setTimeout(()=>maybeIntro(true),500)}else maybeIntro(true)};
 function logout(){resetDemo();location.hash='#home';go();weltSlots();gate()}
 document.addEventListener('click',e=>{const a=e.target.closest('a,button,span');if(a&&!a.closest('[data-unreg]')&&a.textContent.trim()==='Abmelden'&&!a.querySelector('a,button')){e.preventDefault();logout()}});
 function bootAuth(){const q=new URLSearchParams(location.search);
@@ -2705,7 +2738,7 @@ html[data-theme=dark]{color-scheme:dark;
  --page:#0b1a21;--surface:#0f2229;--tint:#132a33;--muted:#1a343e;--line:#22404a;
  --ink:#e7eff2;--ink-2:#b7c8ce;--ink-3:#8ea4ac;
  --action:#5cc0cf;--action-hover:#82d2de;--accent:#3cc4d4;--accent-hi:#5fe0ec;--on-action:#04222a;
- --raised:#183039;--invert:#e7eff2;--on-invert:#0b1a21;
+ --raised:#183039;--invert:#e7eff2;--on-invert:#0b1a21;  --tour-veil:rgba(11,26,33,.5);
  --shadow-soft:0 24px 60px -8px rgba(0,0,0,.55)}
 html[data-theme=dark] body{background:var(--page);color:var(--ink)}
 
