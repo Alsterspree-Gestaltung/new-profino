@@ -95,6 +95,8 @@
   --r-media:24px; --r-inner:12px; --r-card:15px;
   /* 10.12. (Florian): Abstand Name zu Rollen-Badge (Referent, Moderation) */
   --gap-badge:10px;
+  /* 10.12. (Florian): enger Abstand zwischen Icon-Buttons in einer Zeile (@ und Nachricht im Personen-Tab) */
+  --gap-icon:0px;
   --font:"Public Sans",Arial,system-ui,sans-serif;
   --t-display:clamp(2.25rem,1.4rem + 3.6vw,3.94rem);
   --t-page:clamp(1.6rem,1.2rem + 1.9vw,2.8rem);
@@ -434,7 +436,7 @@ main{min-height:0;overflow-x:clip}
 .inputpill input::placeholder{color:var(--ink-2)}
 /* 10.12. (Florian): Webinar-Chat mit @-Erwähnungen statt Antworten/Reaktionen wie in Nachrichten */
 .line{position:relative}.line .mention{color:var(--action);font-weight:400;background:var(--tint);border-radius:6px;padding:0 4px}
-.lcat{position:absolute;right:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font:inherit;font-size:var(--t-small);line-height:1;display:grid;place-items:center;opacity:0;transition:opacity .2s;cursor:pointer}
+.lcat{position:absolute;right:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font:inherit;font-size:var(--t-small);line-height:1;display:grid;place-items:center;padding:0 0 2px;opacity:0;transition:opacity .2s;cursor:pointer}/* 10.12. (Florian): @ optisch mittig, Glyphe sitzt sonst zu tief */
 .line:hover .lcat,.line:focus-within .lcat{opacity:1}.lcat:hover{color:var(--action);border-color:var(--action)}
 @media (hover:none){.lcat{opacity:1;background:none;border-color:transparent}}
 /* 10.12. (Sarah/Florian): Sichtbarkeit im Live-Chat auf Gegenseitigkeit (wie Lesebestätigung bei WhatsApp): wer unsichtbar ist, wird nicht angezeigt, kann nicht kontaktiert werden und sieht/kontaktiert selbst niemanden */
@@ -442,7 +444,7 @@ main{min-height:0;overflow-x:clip}
 .chatpanel.is-hidden .lcat{display:none}.chatpanel.is-hidden .lcnote,.chatpanel[data-view=people] .lcvis{display:none}
 .lcpeople{display:none;flex:1;overflow-y:auto;flex-direction:column;gap:2px}.chatpanel[data-view=people] .lcpeople{display:flex}
 .chatpanel[data-view=people] .pinned,.chatpanel[data-view=people] .stream,.chatpanel[data-view=people] #lcForm,.chatpanel[data-view=people] .lcnote{display:none}
-.lcp{display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:var(--t-small)}.lcp>span:nth-child(2){flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--gap-badge)}.lcp .iconbtn{width:32px;height:32px}.lcp .lcat{position:static;opacity:1}
+.lcp{display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:var(--t-small)}.lcp>span:nth-child(2){flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--gap-badge)}.lcp .iconbtn{width:28px;height:28px}.lcp .lcat{position:static;opacity:1;margin-right:calc(var(--gap-icon) - 10px)}
 .lcp-note{font-size:var(--t-caption);color:var(--ink-2);padding:10px 4px;border-top:1px solid var(--line);margin-top:6px}
 #lcForm{position:relative}.atlist{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-inner);box-shadow:0 12px 32px rgba(0,34,49,.12);padding:6px;display:flex;flex-direction:column;z-index:5}
 .atlist[hidden]{display:none}.atlist button{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:8px;font:inherit;font-size:var(--t-small);color:var(--ink);background:none;border:0;cursor:pointer}
