@@ -543,6 +543,26 @@ main{min-height:0;overflow-x:clip}
 .msgs{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:4px}
 .bub{max-width:min(440px,78%);padding:11px 16px;font-size:var(--t-small);line-height:1.45;border-radius:20px;animation:viewIn .35s var(--ease) both}
 .bub.me{align-self:flex-end;background:var(--brand-800);color:#fff}
+/* 10.12. (Damir/Constantin): Antworten, Zitat, Reaktionen, Anhang */
+.bw{position:relative;display:flex;flex-direction:column;max-width:min(440px,78%)}
+.bw.me{align-self:flex-end;align-items:flex-end}.bw.ot{align-items:flex-start}
+.bw .bub{max-width:100%}
+.bquote{display:flex;flex-direction:column;gap:2px;font-size:var(--t-caption);line-height:1.35;padding:6px 12px;margin-bottom:-6px;border-radius:14px 14px 4px 4px;border-left:3px solid var(--action);background:var(--tint,var(--muted));color:var(--ink-2,inherit);max-width:100%}
+.bquote span{opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bact{position:absolute;top:50%;transform:translateY(-50%);display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface,#fff);border:1px solid var(--line);box-shadow:0 6px 18px -8px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
+.bw .bact{top:auto;bottom:calc(100% - 6px);transform:none}.bw.me .bact{right:6px}.bw.ot .bact{left:6px}
+.bw:hover .bact,.bw:focus-within .bact,.bw.show .bact{opacity:1;pointer-events:auto}
+.bact button{display:grid;place-items:center;width:30px;height:30px;border-radius:999px;font-size:.95rem;color:var(--ink)}
+.bact button svg{width:17px;height:17px}
+.bact button:hover,.bact button:focus-visible,.bact button[aria-pressed=true]{background:var(--muted);outline:none}
+.brx{display:flex;gap:4px;margin-top:4px}
+.brx button{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface,#fff)}
+.brx button span{font-size:var(--t-caption);color:var(--ink-3)}
+.treply{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;margin-bottom:8px;border-radius:14px;border-left:3px solid var(--action);background:var(--muted);font-size:var(--t-caption)}
+.treply>div{flex:1;min-width:0;display:flex;flex-direction:column}.treply span{opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.treply .iconbtn{width:32px;height:32px}
+.attbtn{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:999px;color:var(--ink-3)}
+.attbtn svg{width:19px;height:19px}.attbtn:hover{color:var(--action)}
 .bub.ot{background:var(--muted)}
 .bub.me.g1{border-bottom-right-radius:6px}.bub.me.g2{border-top-right-radius:6px;border-bottom-right-radius:6px}.bub.me.g3{border-top-right-radius:6px}
 .bub.ot.g1{border-bottom-left-radius:6px}.bub.ot.g2{border-top-left-radius:6px;border-bottom-left-radius:6px}.bub.ot.g3{border-top-left-radius:6px}
@@ -1755,7 +1775,7 @@ ${isLive()?`<section class="wrap"><a class="livebig2 rv has-bgv" href="#webinar"
 <section class="wrap sec">
  <div class="filters rv"><div class="head" style="margin:0"><h2 class="h-section">Termine</h2><div class="tbar"><div class="tdd" id="tdd"><button class="chip tchip" aria-haspopup="listbox" aria-expanded="false"><span class="tl">Alle Themen</span><span class="fcaret">▾</span></button><div class="tmenu" role="listbox">${topicMenu()}</div></div><div class="seg" id="segWeek"><span class="thumb"></span><button class="on">Diese Woche</button><button>Nächste Woche</button><button>Alle</button></div></div></div></div>
  <div class="split"><div id="days">${days(WEB.filter(w=>evDate(w)<new Date(2026,9,26)))}</div>
- <aside class="side"><div class="sidebox rv"><span class="small muted">Ihre Bildungszeit 2026</span><div><span style="font-size:2rem;font-weight:200" class="tnum">6,5 h</span> <span class="small muted">von 15 h</span></div><div class="bar"><i data-w="43%" style="width:0"></i></div><p class="small muted">${WEB.filter(w=>w.bz&&evDate(w)<new Date(2026,9,26)).length} bildungsrelevante Termine diese Woche. Sie sind mit ${clk()} gekennzeichnet.</p><!-- 10.12. (Sarah): keine Hochrechnung aus Termindauern --></div>
+ <aside class="side"><div class="sidebox rv"><span class="small muted">Ihre Bildungszeit 2026</span><div><span style="font-size:2rem;font-weight:200" class="tnum">6,5 h</span> <span class="small muted">von 15 h</span></div><div class="bar"><i data-w="43%" style="width:0"></i></div><p class="small muted">${WEB.filter(w=>w.bz&&evDate(w)<new Date(2026,9,26)).length} bildungsrelevante Termine diese Woche.</p><!-- 10.12. (Sarah): keine Hochrechnung aus Termindauern --></div>
  <div class="sidebox rv"><h3 class="h-title">Keinen Termin verpassen</h3><p class="small muted">Alle Webinare als Abo in Outlook oder Google, inklusive Änderungen.</p><button class="btn btn-primary btn-sm" data-calsub>Kalender abonnieren</button><a class="link small" href="#kalender">Mein Kalender öffnen${ICON.chev}</a></div></aside></div>
 </section>`;
 function days(list){const by={};list.forEach(w=>(by[w.day]=by[w.day]||[]).push(w));return Object.entries(by).map(([d,ws])=>`<div class="day rv"><h3>${d}</h3>${ws.map(row).join('')}</div>`).join('')||'<p class="muted">Keine Termine zu diesem Thema in dieser Woche.</p>'}
@@ -1896,17 +1916,27 @@ V.nachrichten=()=>`
 function avatar(c,cls='l'){return c.img?`<span class="av ${cls}${c.on?' on':''}" style="background-image:url(${c.img})"></span>`:`<span class="av ${cls}${c.on?' on':''}">${c.ini}</span>`}
 let convF='all';const ORGW=/(ERGO|Allianz|AXA|HDI|R\+V|WWK|Candriam|LV 1871|ARAG|Barmenia|Itzehoer|DKV)/;
 function renderConvs(){const L=CONVS.filter(c=>convF==='all'||convF==='unread'&&c.unread||convF==='org'&&ORGW.test(c.sub||''));$('#convList').innerHTML=(L.length?'':'<p class="small muted" style="padding:16px">Keine Unterhaltungen in diesem Filter.</p>')+L.map(c=>`<button class="conv${c.id===curConv?' on':''}${c.unread?' unread':''}" data-c="${c.id}">${avatar(c)}<div class="c"><div class="r1"><span>${c.name}</span><span class="caption muted">${c.t}</span></div><div class="r2"><span class="pv">${c.pv}</span>${c.unread?`<span class="cnt">${c.unread}</span>`:''}</div></div></button>`).join('')}
+/* 10.12. (Damir/Constantin, Call 08.12.): Chat-Erweiterungen. Antworten/Zitieren und Reaktionen klickbar, Anhänge (PDF) als Vision. Ob alles in V1 kommt, klären Niels/Lorik. */
+const CH_RX=['👍','👏','✅'];let chReply=null;
+const CH_I={reply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>',clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
 function renderThread(){const c=CONVS.find(x=>x.id===curConv);let html='',i=0;const m=c.msgs;
  while(i<m.length){const who=m[i][0];let j=i;while(j<m.length&&m[j][0]===who)j++;const g=m.slice(i,j);const cls=k=>g.length===1?'':k===0?'g1':k===g.length-1?'g3':'g2';
-  if(who==='me')html+=`<div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end;margin-top:10px">${g.map((x,k)=>`<div class="bub me ${cls(k)}">${x[1]}</div>`).join('')}<div class="stamp">${c.t}${ICON.check}</div></div>`;
-  else html+=`<div class="grp">${avatar(c,'')}<div class="col">${g.map((x,k)=>`<div class="bub ot ${cls(k)}">${x[1]}</div>`).join('')}</div></div>`;i=j}
+  /* 10.12. (Damir/Constantin, Call 08.12.): Antworten mit Zitat und Reaktionen an jeder Nachricht */
+  const bw=(x,k,side)=>{const mi=i+k,mt=x[2]||{},rx=mt.rx||{},rk=Object.keys(rx).filter(e=>rx[e]);return `<div class="bw ${side}" data-mi="${mi}">${mt.re?`<div class="bquote ${side}"><b>${mt.re.who}</b><span>${mt.re.t}</span></div>`:''}<div class="bub ${side} ${cls(k)}" tabindex="0">${x[1]}</div><div class="bact" role="toolbar" aria-label="Aktionen zur Nachricht"><button type="button" data-mreply="${mi}" title="Antworten" aria-label="Antworten">${CH_I.reply}</button>${CH_RX.map(e=>`<button type="button" data-mrx="${mi}" data-e="${e}" aria-label="Mit ${e} reagieren" aria-pressed="${rx[e]?'true':'false'}">${e}</button>`).join('')}</div>${rk.length?`<div class="brx">${rk.map(e=>`<button type="button" data-mrx="${mi}" data-e="${e}" class="on" aria-label="Reaktion ${e} entfernen">${e}<span>1</span></button>`).join('')}</div>`:''}</div>`};
+  if(who==='me')html+=`<div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end;margin-top:10px">${g.map((x,k)=>bw(x,k,'me')).join('')}<div class="stamp">${c.t}${ICON.check}</div></div>`;
+  else html+=`<div class="grp">${avatar(c,'')}<div class="col">${g.map((x,k)=>bw(x,k,'ot')).join('')}</div></div>`;i=j}
  $('#thread').innerHTML=`<div class="thead"><button class="iconbtn backbtn" id="tBack" aria-label="Zurück">${ICON.back}</button>${avatar(c)}<div style="flex:1;min-width:0"><div>${c.name}</div><div class="caption muted">${c.sub}${c.on?', online':''}</div></div></div>
  <div class="msgs" id="msgs">${c.ctx?`<div class="ctx">${ik('live')}<div><div class="caption muted">Kontakt aus dem Webinar</div><div class="small">${c.ctx}</div></div></div>`:''}<div class="caption muted" style="text-align:center">${m.length?'Heute':'Neue Unterhaltung mit '+c.name}</div>${html}</div>
- <form class="tin" id="tForm"><div class="inputpill"><input id="tIn" placeholder="Nachricht schreiben" autocomplete="off"><button class="sendbtn" aria-label="Senden">${ICON.send}</button></div></form>`;
+ <form class="tin" id="tForm">${chReply?`<div class="treply"><div><b>Antwort an ${chReply.who}</b><span>${chReply.t}</span></div><button type="button" class="iconbtn" id="tReplyX" aria-label="Antwort abbrechen">${CH_I.x}</button></div>`:''}<div class="inputpill"><button type="button" class="attbtn" data-vision aria-label="PDF anhängen (Vision)" title="PDF oder Bild anhängen">${CH_I.clip}</button><input id="tIn" placeholder="${chReply?'Antwort schreiben':'Nachricht schreiben'}" autocomplete="off"><button class="sendbtn" aria-label="Senden">${ICON.send}</button></div></form>`;
  $('#contact').innerHTML=`${c.img?`<div class="bigav" style="background-image:url(${c.img})"></div>`:`<div class="av" style="width:88px;height:88px;font-size:1.4rem">${c.ini}</div>`}<div><h3 class="h-title">${c.name}</h3><p class="small muted">${c.sub}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap">${['Investment','Fonds','Vorsorge'].map(t=>`<span class="pill" style="background:#fff;font-size:var(--t-caption)">${t}</span>`).join('')}</div><hr style="border:0;border-top:1px solid var(--line);width:100%;margin:0"><div class="caption muted">Gemeinsam besucht</div><div style="display:flex;gap:12px;align-items:center">${ik('live')}<span class="small" style="line-height:1.3">Die Zukunft der Krebsmedizin</span></div><a class="btn btn-secondary btn-sm" href="#messehalle">Profil öffnen</a>`;
  const ms=$('#msgs');ms.scrollTop=ms.scrollHeight;
  $('#tBack').onclick=()=>$('#msgr').classList.remove('open');
- $('#tForm').onsubmit=e=>{e.preventDefault();const v=$('#tIn').value.trim();if(!v)return;c.msgs.push(['me',v]);c.pv='Sie: '+v;c.t='jetzt';renderThread();renderConvs();
+ if($('#tReplyX'))$('#tReplyX').onclick=()=>{chReply=null;renderThread();$('#tIn').focus()};
+ $('#msgs').onclick=e=>{const r=e.target.closest('[data-mreply]'),x=e.target.closest('[data-mrx]'),b=e.target.closest('.bub');
+  if(r){const q=c.msgs[+r.dataset.mreply];chReply={who:q[0]==='me'?'Sie':c.name,t:String(q[1]).replace(/<[^>]+>/g,'').slice(0,90)};renderThread();$('#tIn').focus();return}
+  if(x){const q=c.msgs[+x.dataset.mrx];q[2]=q[2]||{};q[2].rx=q[2].rx||{};q[2].rx[x.dataset.e]=!q[2].rx[x.dataset.e];const st=$('#msgs').scrollTop;renderThread();$('#msgs').scrollTop=st;return}
+  if(b){$$('#msgs .bw.show').forEach(w=>w!==b.parentNode&&w.classList.remove('show'));b.parentNode.classList.toggle('show')}};
+ $('#tForm').onsubmit=e=>{e.preventDefault();const v=$('#tIn').value.trim();if(!v)return;c.msgs.push(chReply?['me',v,{re:chReply}]:['me',v]);chReply=null;c.pv='Sie: '+v;c.t='jetzt';renderThread();renderConvs();
   setTimeout(()=>{const t=document.createElement('div');t.className='grp';t.innerHTML=avatar(c,'')+'<div class="typing"><i></i><i></i><i></i></div>';$('#msgs').appendChild(t);$('#msgs').scrollTop=1e6;
    setTimeout(()=>{c.msgs.push(['ot','Danke für Ihre Nachricht, ich melde mich gleich.']);renderThread()},1400)},500)}}
 
