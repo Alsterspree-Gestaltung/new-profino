@@ -2965,6 +2965,15 @@ T.apply(T.mode());ui()})()</script>
  .archive{padding-top:8px;padding-bottom:16px;margin-top:-8px}
  .arch .kvp.kvimg{transform:none!important}
 }
+/* 10.12. (Florian): Bildungszeit-Kachel schmal: Button „Weiterbildung und Nachweise“ rutscht unter Ring und Zahl und bleibt in der Karte */
+@media (max-width:560px){
+ .bento .bz{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:16px;align-items:center}
+ .bento .bz>div{display:contents}
+ .bento .bz>svg.ring{grid-row:1/3;grid-column:1}
+ .bento .bz>div>.small{grid-column:2;align-self:end}
+ .bento .bz>div>.val{grid-column:2;align-self:start}
+ .bento .bz>div>.dllink{grid-column:1/-1;justify-self:start;max-width:100%}
+}
 /* 10.12. (Florian): mobil steht in der Menüleiste nur die Bildmarke, die Wortmarke entfällt (kein Anschnitt mehr) */
 @media (max-width:899px){
  html .top .logo{max-width:28px}
