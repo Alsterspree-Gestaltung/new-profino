@@ -110,6 +110,8 @@
   --tour-veil:rgba(255,255,255,.42); --tour-ring:var(--action); --tour-pad:8px;
   /* 10.12. (Florian): mehr Luft links/rechts in der Pille, damit Text (z. B. Navigation) nicht am Ring klebt. Gilt für breite Ziele, runde Icons behalten --tour-pad */
   --tour-pad-x:22px;
+  /* 10.12. (Florian): Text-Ziele (Navigation) als abgerundetes Rechteck statt Pille, damit innen Luft bleibt und außen Abstand zu Logo und Mond; Mindestabstand Ring zu Nachbar-Icons */
+  --tour-r-text:var(--r-card); --tour-clear:14px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -2128,14 +2130,19 @@ function themenModal(){if($('#tmodal'))return;const k=WELT||'vers',cats=new Set(
  render();requestAnimationFrame(()=>{d.classList.add('show');const f=$('[data-thc]',d);f&&f.focus({preventScroll:true})})}
 /* 29.10.: Einmaliges Intro zum Launch. ?intro startet es erneut. */
 /* 10.12. (Florian): Intro als Tour mit Finn umgebaut. Finns Sprechblase (unten rechts) trägt Text, Schrittanzeige, Weiter/Zurück/Überspringen. Spotlight: Rest grau, Ziel farbig. Auch über Finns Menü „Tour durch profino“ startbar. Texte ohne Bildungszeit-Versprechen, Wording Gesellschaften. */
+/* 10.12. (Florian): Tour geht durch alle Bereiche. Stationen mit r wechseln die Seite (Hash-Route), Header-Stationen funktionieren auf jeder Seite. Am Ende zurück zur Übersicht. */
 const INTRO=[
- {t:'Hallo, ich bin Finn',p:'profino sieht jetzt neu aus. Ich zeige Ihnen in wenigen Schritten, wo Sie was finden.'},
- {sel:'.hello .bento',m:'.hello .bz',t:'Ihre Übersicht',p:'Ihre Bildungszeit, die nächsten Termine und Ihre Merkliste sehen Sie hier auf einen Blick.',pm:'Ihre gesammelte Bildungszeit sehen Sie gleich oben auf der Übersicht. Darunter folgen Termine und Merkliste.'},
- {sel:'.top .nav',m:'.tabbar',t:'Alle Bereiche',p:'Liveakademie, Kongresse, Tagungen und Mediathek haben eigene Bereiche. Unter Gesellschaften erreichen Sie Versicherer und ihre Ansprechpersonen direkt.',pm:'Unten wechseln Sie zwischen Übersicht, Liveakademie, Mediathek und Kongressen. Tagungen und Gesellschaften finden Sie unter Mehr.'},
- {sel:'#swrap .sbox',t:'Suche',p:'Webinare, Aufzeichnungen, Gesellschaften und Personen finden Sie über die Suche. Am Rechner geht das auch mit ⌘K.',pm:'Webinare, Aufzeichnungen, Gesellschaften und Personen finden Sie über die Suche.'},
- {sel:'#liveBtn',t:'Gerade live',p:'Läuft ein Webinar, erscheint dieses Symbol mit rotem Punkt. Ein Klick, und Sie sind im Webinarraum.'},
+ {r:'home',t:'Hallo, ich bin Finn',p:'profino sieht jetzt neu aus. Ich zeige Ihnen in wenigen Schritten, wo Sie was finden.'},
+ {r:'home',sel:'.hello .bento',m:'.hello .bz',t:'Ihre Übersicht',p:'Ihre Bildungszeit, die nächsten Termine und Ihre Merkliste sehen Sie hier auf einen Blick.',pm:'Ihre gesammelte Bildungszeit sehen Sie gleich oben auf der Übersicht. Darunter folgen Termine und Merkliste.'},
+ {r:'home',sel:'.top .nav',m:'.tabbar',nb:['.top .logo svg','#themeBtn svg'],t:'Alle Bereiche',p:'Jeder Bereich hat seine eigene Seite. Ich zeige sie Ihnen der Reihe nach.',pm:'Unten wechseln Sie zwischen Übersicht, Liveakademie, Mediathek und Kongressen. Tagungen und Gesellschaften finden Sie unter Mehr. Ich zeige Ihnen alle der Reihe nach.'},
+ {r:'live',sel:'.split a.row:has(.bzpill:not(.nobz))',k:'Liveakademie',t:'Webinare',p:'Hier stehen alle kommenden Live-Webinare. Bildungsrelevante Termine sind gekennzeichnet, angemeldet sind Sie mit einem Klick.'},
+ {r:'kongresse',sel:'.konghero',k:'Kongresse',t:'Der nächste Kongress',p:'Jeden Monat diskutieren Vorstände, Fachleute und Vermittler ein Thema. Darunter finden Sie das Programm mit allen Programmpunkten.'},
+ {r:'tagungen',sel:'.konghero',k:'Tagungen',t:'Ein Thema, ein Vormittag',p:'Tagungen bringen Produktgeber und Praxis zu einem Thema zusammen. Anmelden können Sie sich direkt hier.'},
+ {r:'mediathek',sel:'.mqbar',k:'Mediathek',t:'Aufzeichnungen',p:'Über 1.000 Webinare als Aufzeichnung, ansehen, wann es Ihnen passt. Filtern Sie nach Anbieter, Thema und Länge.'},
+ {r:'messehalle',sel:'#hgrid',k:'Gesellschaften',t:'Versicherer und Partner',p:'Alle Gesellschaften mit Unterlagen, Webinaren und Ansprechpersonen. Wer gerade online ist, erreichen Sie direkt.'},
+ {sel:'#liveBtn',t:'Gerade live',p:'Läuft ein Webinar, erscheint oben dieses Symbol mit rotem Punkt. Ein Klick, und Sie sind im Webinarraum.'},
  {sel:'.top .acts [data-r="kalender"]',to:'#bellBtn',tight:1,t:'Termine und Nachrichten',p:'Ihr Kalender mit allen angemeldeten Terminen, daneben Nachrichten von Ansprechpersonen und Hinweise, etwa wenn ein Nachweis bereitliegt.'},
- {sel:'#meBtn',t:'Ihr Profil',p:'Themen, Register-IDs und Ihre Nachweise verwalten Sie im Profil.'},
+ {r:'profil',sel:'.tabs',k:'Profil',t:'Ihr Profil',p:'Unter Weiterbildung und Nachweise sehen Sie Ihre Bildungszeit und laden Teilnahmebestätigungen herunter. Ins Profil kommen Sie jederzeit über Ihr Bild oben rechts.'},
  {sel:'#themeBtn',t:'Hell oder dunkel',p:'Abends wechselt profino von selbst in die dunkle Ansicht. Hier stellen Sie es jederzeit um.'},
  {sel:'.f2-launch.f3 .f3-fig',t:'Fragen?',p:'Ich bin immer hier unten rechts. Ein Klick auf die Feder genügt, auch für diese Tour.',last:1}];
 let TOUR=null;
@@ -2145,7 +2152,7 @@ function maybeIntro(force){let done=false;try{done=localStorage.getItem('pf-intr
  const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'};
  const pick=s=>{const q=mob()&&s.m?s.m:s.sel;if(!q)return null;const el=$(q);return vis(el)?el:(s.m&&!mob()&&vis($(s.m))?$(s.m):null)};
  /* Nur Stationen zeigen, die es in dieser Ansicht gibt (z. B. Live-Symbol nur, wenn etwas live ist) */
- const steps=INTRO.filter(s=>!s.sel||pick(s));
+ const steps=INTRO.filter(s=>s.r&&s.r!=='home'||!s.sel||pick(s));
  const grey=document.createElement('div');grey.className='tour-grey';grey.setAttribute('aria-hidden','true');
  const block=document.createElement('div');block.className='tour-block';block.setAttribute('aria-hidden','true');
  const ring=document.createElement('div');ring.className='tour-ring';ring.setAttribute('aria-hidden','true');
@@ -2153,20 +2160,27 @@ function maybeIntro(force){let done=false;try{done=localStorage.getItem('pf-intr
  let i=0,cur=null,raf=0,live=true,moving=false;const R={x:innerWidth-60,y:innerHeight-60,w:0,h:0,r:0};
  const tok=(n,d)=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n))||d;
  const goal=()=>{const s=steps[i],el=pick(s);if(!el)return null;let r=el.getBoundingClientRect();if(s.to){const b=$(s.to);if(vis(b)){const q=b.getBoundingClientRect();r={left:Math.min(r.left,q.left),top:Math.min(r.top,q.top),right:Math.max(r.right,q.right),bottom:Math.max(r.bottom,q.bottom)}}}
-  const p=tok('--tour-pad',8),px=r.right-r.left>72&&!s.tight?tok('--tour-pad-x',22):p,/* Icon-Gruppe eng, sonst überlappt der Ring die Nachbar-Icons */x=Math.max(3,r.left-px),y=Math.max(3,r.top-p),w=Math.min(innerWidth-3,r.right+px)-x,h=Math.min(innerHeight-3,r.bottom+p)-y;return{x,y,w,h,r:h<=72?h/2:Math.min(24,h/2)}};
+  const p=tok('--tour-pad',8);let px=r.right-r.left>72&&!s.tight?tok('--tour-pad-x',22):p;
+  /* 10.12. (Florian): Pille hält Abstand zu Nachbarn (Logo, Mond), statt sie zu berühren */
+  if(s.nb&&!mob()){const c=tok('--tour-clear',14);s.nb.forEach(q=>{const e=$(q);if(!vis(e))return;const b=e.getBoundingClientRect();const sp=b.left>=r.right?b.left-r.right:b.right<=r.left?r.left-b.right:1e3;px=Math.min(px,Math.max(p,sp-c))})}
+  const /* Icon-Gruppe eng, sonst überlappt der Ring die Nachbar-Icons */x=Math.max(3,r.left-px),y=Math.max(3,r.top-p),w=Math.min(innerWidth-3,r.right+px)-x,h=Math.min(innerHeight-3,r.bottom+p)-y;return{x,y,w,h,r:s.nb&&!mob()?tok('--tour-r-text',15):h<=72?h/2:Math.min(24,h/2)}};
  const hole=g=>{const W=innerWidth,H=innerHeight;if(!g||g.w<=0)return'none';const{x,y,w,h}=g,r=Math.min(g.r,w/2,h/2);
   return`path(evenodd,"M0 0H${W}V${H}H0Z M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x} ${y+h-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z")`};
  const paint=()=>{if(!cur||R.w<1){grey.style.clipPath='none';ring.classList.remove('on');return}grey.style.clipPath=hole(R);Object.assign(ring.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px',borderRadius:R.r+'px'});ring.classList.add('on')};
  /* Spotlight gleitet von Station zu Station und folgt beim Scrollen */
- const loop=()=>{if(!live)return;cur=goal();if(cur){const k=red||!moving?1:.2;['x','y','w','h','r'].forEach(n=>R[n]+=(cur[n]-R[n])*k);if(Math.abs(cur.x-R.x)+Math.abs(cur.y-R.y)+Math.abs(cur.w-R.w)<.5)moving=false}paint();raf=requestAnimationFrame(loop)};
- const into=el=>{const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-(mob()?260:40))el.scrollIntoView({block:mob()?'start':'center',behavior:red?'auto':'smooth'})};
- const end=done=>{if(!live)return;live=false;cancelAnimationFrame(raf);mo.disconnect();document.removeEventListener('keydown',key,true);document.documentElement.classList.remove('tour-on');ring.classList.remove('on');grey.style.opacity=0;setTimeout(()=>{grey.remove();ring.remove();block.remove();TOUR=null},350);try{localStorage.setItem('pf-intro','1')}catch(e){}if(card.classList.contains('show'))F.hide();if(done)F.act('hallo')};
- const step=n=>{i=Math.max(0,Math.min(steps.length-1,n));const s=steps[i],el=s.sel?pick(s):null,first=i===0,last=i===steps.length-1;if(el&&!s.sel.includes('f3-fig'))into(el);
-  if(!cur){const g=goal();if(g){R.x=g.x+g.w/2;R.y=g.y+g.h/2;R.w=0;R.h=0}}moving=true;
+ const loop=()=>{if(!live)return;cur=goal();if(cur){const k=red||!moving?1:.2;['x','y','w','h','r'].forEach(n=>R[n]+=(cur[n]-R[n])*k)}paint();raf=requestAnimationFrame(loop)};
+ /* Ziel in den freien Bereich zwischen Kopfleiste und Sprechblase scrollen (mobil liegt die Blase unten über der Seite) */const into=el=>{if(el.closest('.top,.tabbar'))return;const r=el.getBoundingClientRect(),hd=$('.top'),T=(hd?hd.getBoundingClientRect().bottom:64)+16,B=innerHeight-(mob()?(card.offsetHeight||220)+110:40);if(r.top<T||r.bottom>B){const room=B-T,off=r.height<room?(room-r.height)/2:0;scrollBy({top:r.top-T-off,behavior:red?'auto':'smooth'})}};
+ const end=done=>{if(!live)return;if(done&&route!=='home')location.hash='#home';live=false;cancelAnimationFrame(raf);mo.disconnect();document.removeEventListener('keydown',key,true);document.documentElement.classList.remove('tour-on');ring.classList.remove('on');grey.style.opacity=0;setTimeout(()=>{grey.remove();ring.remove();block.remove();TOUR=null},350);try{localStorage.setItem('pf-intro','1')}catch(e){}if(card.classList.contains('show'))F.hide();if(done)F.act('hallo')};
+ const step=n=>{i=Math.max(0,Math.min(steps.length-1,n));const s=steps[i];
+  /* Seitenwechsel: erst Route setzen, nach dem Rendern Sprechblase und Spotlight zeigen */
+  if(s.r&&route!==s.r){cur=null;R.w=0;location.hash='#'+s.r;const k=++step.k;setTimeout(()=>{if(live&&k===step.k)show(s)},red?150:420);return}show(s)};
+ step.k=0;
+ const show=s=>{const el=s.sel?pick(s):null,first=i===0,last=i===steps.length-1;if(el&&!s.sel.includes('f3-fig'))into(el);
+  if(!cur){const g=goal();if(g){R.x=g.x+g.w/2;R.y=g.y+g.h/2;R.w=0;R.h=0}}moving=true;clearTimeout(show.t);show.t=setTimeout(()=>moving=false,500);/* nach dem Gleiten klebt der Ring am Ziel, auch beim Scrollen */
   const txt=(mob()&&s.pm)||s.p,bars=steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
   const acts=[[last?'Los geht’s':first?'Tour starten':'Weiter',()=>last?end(true):step(i+1),1]];
   if(!first)acts.push(['Zurück',()=>step(i-1)]);if(!last)acts.push(['Überspringen',()=>end(false)]);
-  F.show('tour'+i,s.t,`${esc(txt)}<span class="tour-n">Schritt ${i+1} von ${steps.length}</span><div class="f3-steps" aria-hidden="true">${bars}</div>`,acts,{silent:!first,focus:'.f3-acts .pri'});
+  F.show('tour'+i,s.k||s.t,`${esc(txt)}<span class="tour-n">Schritt ${i+1} von ${steps.length}</span><div class="f3-steps" aria-hidden="true">${bars}</div>`,acts,{silent:!first,focus:'.f3-acts .pri'});
   if(first)F.act('hallo')};
  /* Schließt jemand die Sprechblase (×, Esc, Wischen), endet die Tour */
  const mo=new MutationObserver(()=>{if(!card.classList.contains('show'))end(false)});
