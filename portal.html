@@ -2979,6 +2979,13 @@ T.apply(T.mode());ui()})()</script>
  html .top .logo{max-width:28px}
  html .top .logo svg g[fill="currentColor"]{opacity:0}
 }
+/* 10.12. (Florian): mobil Icons mittig zwischen Bildmarke und Profilbild */
+@media (max-width:899px){
+ .top .top-in{grid-template-columns:auto minmax(0,1fr)}
+ .top .acts{justify-self:stretch}
+ .top .acts>.iconbtn:first-child{margin-left:auto}
+ .top .acts>.acct{margin-left:auto}
+}
 @media (max-width:374px){
  .acts .iconbtn{width:34px!important}
  .acts .acct{margin-left:6px}
