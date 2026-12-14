@@ -941,6 +941,14 @@ html[data-theme=dark] .wm-o[aria-pressed="true"] .wm-ck{background-image:url("da
 /* Optische Mitte: Mikrofon ist oben schwer, leicht nach unten */
 
 /* Gesellschaft (Detail) */
+/* 14.12. (Sarah): Teaserboxen. Getönte Fläche unterscheidet Inhalte der Gesellschaft von redaktionellen News */
+.stteaser{background:var(--tint);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;color:inherit;transition:background .25s var(--ease)}
+.stteaser .ph{aspect-ratio:16/9;border-radius:0}
+.stt-b{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.stteaser h3{font-size:var(--t-title);line-height:1.3;transition:color .2s var(--ease)}
+.stteaser p{font-size:var(--t-small);color:var(--ink-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stt-l{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px}.stt-l svg{width:16px;height:16px}
+@media (hover:hover){.stteaser:hover{background:var(--muted)}.stteaser:hover h3{color:var(--action)}}
 .ex .lg{transition:box-shadow .25s var(--ease)}.ex h3 a:hover{color:var(--action)}
 .sthero{border-radius:var(--r-media);padding:40px;margin-top:24px;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
 .sthl{display:flex;flex-direction:column;gap:16px}
@@ -2558,8 +2566,13 @@ function standData(k){const h=HALL.find(x=>x[0]===k),e=EXH.find(x=>(x[1]||x[0])=
  const name=e[0]||(h&&h[1])||k;const docs=e[2]||18,web=e[3]||12;
  const per=h?[[h[4],h[5],h[6]==='online'],['Lea Krüger','Produktspezialistin',false],['Jonas Weber','Maklerbetreuer Nord',true],['Sabine Koch','Maklerbetreuerin Süd',false],['Tim Albrecht','Spezialist bAV',false]]:[['Ansprechperson',`Maklerbetreuung ${name.split(' ')[0]}`,true]];
  return {k,name,logo:LOGOS[k],topic:h?h[2]:'Unterlagen, Tarife und Webinare',docs,web,per,status:h?h[6]:'online'}}
+/* 14.12. (Sarah): Teaserboxen bleiben. News sind für Gesellschaften kostenpflichtig, Teaserboxen sind der Standard: Bild, Titel, Kurztext, Link auf externe Seite oder Dokument. Im Dummy haben nur ERGO und Allianz News gebucht, die anderen zeigen nur Teaserboxen */
+const NEWS_BOOKED=['ergo','allianz'];
+const stTeasers=fn=>[['web','g2211330221','50% 40%','Betriebliche Vorsorge einfach erklärt','Wie Sie Arbeitgeber in zehn Minuten von der bAV überzeugen: Rechner, Argumente und Beispiele auf unserer Landingpage.','Zur Website'],['pdf','g2239425379','60% 30%','Berufsunfähigkeit für Einsteiger','Günstiger Start für junge Kunden, mit Nachversicherung ohne neue Gesundheitsprüfung. Alle Details im Produktblatt.','Produktblatt öffnen'],['pdf','g2234842746','50% 30%','Beratungsleitfaden Sterbevorsorge','Gesprächseinstieg, typische Einwände und die passenden Antworten für Ihre nächste Beratung.','Leitfaden öffnen']];
+const EXT_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg>',DOC_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v10M7 10.5l5 5 5-5M6 19h12"/></svg>';
+const teaserCard=(t,fn)=>`<a class="stteaser rv" href="#stand" data-toast="${t[0]==='web'?'Externe Seite von '+fn+' öffnet sich in neuem Tab':t[3]+' (PDF) wird geöffnet'}">${pic('media/foto/'+t[1]+'.jpg',t[3],t[2])}<div class="stt-b"><span class="eyebrow">${t[0]==='web'?'Website':'PDF'}</span><h3>${t[3]}</h3><p>${t[4]}</p><span class="link stt-l">${t[5]}${t[0]==='web'?EXT_I:DOC_I}</span></div></a>`;
 /* 10.12. (Niels/Lorik): News der Gesellschaft, neueste zuerst, max. 3. Im Dummy: Artikel, die die Gesellschaft nennen, zuerst, dann aufgefüllt */
-function stNews(s){const fn=s.name.split(' ')[0],hit=n=>(n.title+' '+n.lead).includes(fn);return [...NEWS.filter(hit),...NEWS.filter(n=>!hit(n))].slice(0,3)}
+function stNews(s){if(!NEWS_BOOKED.includes(s.k))return [];const fn=s.name.split(' ')[0],hit=n=>(n.title+' '+n.lead).includes(fn);return [...NEWS.filter(hit),...NEWS.filter(n=>!hit(n))].slice(0,3)}
 V.stand=()=>{const s=standData(curSt);const fn=s.name.split(' ')[0];return `
 <div class="wrap"><nav class="breadcrumb"><a href="#messehalle">Gesellschaften</a>${ICON.chev}<span>${s.name}</span></nav>
 <section class="sthero has-bgv rv">${bgv('messehalle','l')}<div class="sthl"><span class="hlogo">${s.logo||`<span class="wm">${s.name}</span>`}</span><h1 class="h-page">${s.name}</h1><p class="sti">${s.topic}</p>
@@ -2569,6 +2582,8 @@ V.stand=()=>{const s=standData(curSt);const fn=s.name.split(' ')[0];return `
 </section>
 <!-- 10.12. (Niels/Lorik): News-Section wie auf der bisherigen Gesellschaftsseite (Kartenreihe: Bild, Rubrik, Titel, Datum), direkt unter dem Header vor den Ansprechpersonen. Nutzt die bestehende News-Karte. Ohne News der Gesellschaft entfällt die Section. -->
 ${(()=>{const nx=stNews(s);return nx.length?`<section class="sec-sm" id="stNews">${head('News von '+fn,nx.length>=3?'Alle News':'',nx.length>=3?'#news':'')}<div class="grid3">${nx.map(newsCard).join('')}</div></section>`:''})()}
+<!-- 14.12. (Sarah): Teaserboxen der Gesellschaft (Standard für alle). Mit News darunter, ohne News direkt unter dem Header -->
+<section class="sec-sm" id="stTeaser">${head('Angebote von '+fn)}<div class="grid3">${stTeasers(fn).map(t=>teaserCard(t,fn)).join('')}</div></section>
 ${s.per.length>2?`<section class="sec-sm" id="stAll">${head('Ansprechpersonen '+visionBadge())}<div class="pgrid">${s.per.map(p=>`<div class="pcard rv"><span class="av l${p[2]?' on':''}">${ini(p[0])}</span><div class="pct"><div>${p[0]}</div><div class="small muted">${p[1]}${p[2]?'<span class="sr">, online</span>':''}</div></div><a class="iconbtn" href="#nachrichten" aria-label="Nachricht an ${p[0]}" data-toast="Unterhaltung mit ${p[0]} geöffnet">${ICON.chat}</a></div>`).join('')}</div></section>`:''}
 <section class="sec-sm">${head('Unterlagen')}<div class="stdocs" id="stdocs" data-total="${s.docs}">${DOCS.slice(0,4).map(d=>`<button class="stdoc" data-toast="${d[0]} wird heruntergeladen"><span class="pdf">PDF</span><div><div>${d[0]}</div><div class="caption muted">${d[1]}</div></div><span class="sdl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v10M7 10.5l5 5 5-5M6 19h12"/></svg></span></button>`).join('')}</div>${s.docs>4?`<div class="prog-ctl"><button class="btn btn-outline btn-sm" data-moredocs>Weitere Unterlagen laden (${s.docs-4})</button></div>`:''}</section>
 <section class="sec-sm">${head('Webinare der Gesellschaft','Alle Termine','#live')}<div class="rows">${WEB.slice(0,3).map(w=>row({...w,prov:fn+', Webinar'})).join('')}</div></section>
